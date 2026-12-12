@@ -33,7 +33,7 @@
     },
     "hasMenu": "#menu",
     "acceptsReservations": false,
-    "sameAs": ["https://streetfoodfinder.com/strawberrystreet", "https://strawberrystreetcatering.com", "https://instagram.com/strawberrystreetcatering"]
+    "sameAs": ["https://streetfoodfinder.com/strawberrystreet", "https://strawberrystreetcatering.com", "https://instagram.com/strawberrystreetcatering", "https://www.facebook.com/profile.php?id=100063549100021"]
   }
   </script>
 
@@ -198,6 +198,20 @@
     .map{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:440px;background:var(--cream-2)}
     .map iframe{width:100%;height:100%;min-height:440px;border:0;display:block;filter:saturate(.8)}
 
+    /* ── Facebook feed ── */
+    .feed{background:var(--cream)}
+    .feed-grid{display:grid;grid-template-columns:1fr 500px;gap:56px;align-items:center}
+    .feed-copy p{color:var(--ink-2);font-size:17px;margin:18px 0 28px;max-width:440px}
+    .feed-copy ul{list-style:none;margin-bottom:32px}
+    .feed-copy li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-weight:500}
+    .feed-copy li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--wine);flex-shrink:0}
+    .fb-frame{background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(29,23,20,.08);overflow:hidden;width:100%;max-width:500px;justify-self:end;position:relative;min-height:640px}
+    .fb-frame iframe{display:block;border:0;width:100%;height:640px}
+    .fb-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:32px;color:var(--ink-2);z-index:0}
+    .fb-frame iframe{position:relative;z-index:1;background:transparent}
+    @media (max-width:1080px){.feed-grid{grid-template-columns:1fr;gap:36px}.fb-frame{justify-self:center}}
+    @media (max-width:560px){.fb-frame,.fb-frame iframe{min-height:560px;height:560px}}
+
     /* ── Services ── */
     .services{background:var(--ink);color:#fff}
     .services .sec-head .eyebrow{color:var(--gold)}
@@ -361,6 +375,7 @@
     <nav class="nav" aria-label="Main">
       <a href="#menu">Menu</a>
       <a href="#montpelier">Montpelier</a>
+      <a href="#updates">Updates</a>
       <a href="#services">Book an Event</a>
       <a href="#events">Our Work</a>
       <a href="#contact">Contact</a>
@@ -371,6 +386,7 @@
   <nav class="mnav" id="mnav" aria-label="Mobile">
     <a href="#menu">Menu</a>
     <a href="#montpelier">Montpelier Location</a>
+    <a href="#updates">Today's Updates</a>
     <a href="#services">Book an Event</a>
     <a href="#events">Our Work</a>
     <a href="#contact">Contact</a>
@@ -541,7 +557,7 @@
         <h3>Now open in <em>Montpelier.</em></h3>
         <ul class="loc-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>16580 Mountain Road</b><span>Montpelier, VA 23192</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Hours &amp; upcoming stops</b><span>Updated live on <a href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener">StreetFoodFinder</a></span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Hours &amp; upcoming stops</b><span>Posted on <a href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener">StreetFoodFinder</a> and <a href="https://www.facebook.com/profile.php?id=100063549100021" target="_blank" rel="noopener">Facebook</a></span></div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b><a href="tel:8046908569">(804) 690-8569</a></b><span>Call ahead for large orders</span></div></li>
         </ul>
         <div class="ctas">
@@ -551,6 +567,29 @@
       </div>
       <div class="map rv d1">
         <iframe title="Map to 16580 Mountain Road, Montpelier, VA" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=16580+Mountain+Road,+Montpelier,+VA+23192&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACEBOOK FEED -->
+<section class="feed sec" id="updates">
+  <div class="wrap feed-grid">
+    <div class="feed-copy rv">
+      <span class="eyebrow" style="color:var(--wine-bright)">Live From the Truck</span>
+      <h2 class="title">What's <em>cooking today.</em></h2>
+      <p>Our Facebook is where we post first. Check here before you head out.</p>
+      <ul>
+        <li>Today's hours and where we're parked</li>
+        <li>Daily specials and new float flavors</li>
+        <li>Upcoming festivals and events</li>
+      </ul>
+      <a href="https://www.facebook.com/profile.php?id=100063549100021" target="_blank" rel="noopener" class="btn btn-wine">Follow on Facebook</a>
+    </div>
+    <div class="fb-frame rv d1" id="fbFrame">
+      <div class="fb-fallback">
+        <p>Feed not loading? Some browsers and ad blockers hide Facebook posts.</p>
+        <a href="https://www.facebook.com/profile.php?id=100063549100021" target="_blank" rel="noopener" class="btn btn-line btn-sm">Open our Facebook page</a>
       </div>
     </div>
   </div>
@@ -690,6 +729,7 @@
       <a href="tel:8046908569" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Phone</small><b>(804) 690-8569</b></span></a>
       <a href="mailto:Ron@strawberrystreetevents.com" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>Ron@strawberrystreetevents.com</b></span></a>
       <a href="https://instagram.com/strawberrystreetcatering" target="_blank" rel="noopener" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span><small>Instagram</small><b>@strawberrystreetcatering</b></span></a>
+      <a href="https://www.facebook.com/profile.php?id=100063549100021" target="_blank" rel="noopener" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H6v4h2v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H15z"/></svg></span><span><small>Facebook</small><b>Strawberry Street on Facebook</b></span></a>
       <a href="https://strawberrystreetcatering.com" target="_blank" rel="noopener" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h18M5 11v8h14v-8M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><small>Sister company</small><b>Strawberry Street Catering</b></span></a>
     </div>
 
@@ -738,7 +778,7 @@
       </div>
       <div>
         <h4>Contact</h4>
-        <ul><li><a href="tel:8046908569">(804) 690-8569</a></li><li><a href="mailto:Ron@strawberrystreetevents.com">Email Ron</a></li><li><a href="https://instagram.com/strawberrystreetcatering" target="_blank" rel="noopener">Instagram</a></li></ul>
+        <ul><li><a href="tel:8046908569">(804) 690-8569</a></li><li><a href="mailto:Ron@strawberrystreetevents.com">Email Ron</a></li><li><a href="https://instagram.com/strawberrystreetcatering" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=100063549100021" target="_blank" rel="noopener">Facebook</a></li></ul>
       </div>
     </div>
     <div class="foot-bottom">
@@ -807,6 +847,22 @@
     g.querySelectorAll('img').forEach(function(i){i.addEventListener('error',function(){setTimeout(check,0)})});
     check();
   });
+
+  // Facebook live feed, sized to its box
+  (function(){
+    var box=document.getElementById('fbFrame');if(!box)return;
+    var page='https://www.facebook.com/profile.php?id=100063549100021';
+    function load(){
+      var w=Math.max(180,Math.min(500,Math.floor(box.clientWidth))),h=box.clientHeight||640;
+      var f=box.querySelector('iframe')||document.createElement('iframe');
+      f.title='Strawberry Street on Facebook';f.loading='lazy';
+      f.allow='encrypted-media';f.setAttribute('scrolling','no');
+      f.src='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(page)+'&tabs=timeline&width='+w+'&height='+h+'&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';
+      if(!f.parentNode)box.appendChild(f);
+    }
+    load();
+    var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(load,400)});
+  })();
 
   // Reveal
   var rv=document.querySelectorAll('.rv');
