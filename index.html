@@ -20,7 +20,8 @@
     "name": "Strawberry Street Events",
     "alternateName": "Strawberry Street Event Concessions",
     "servesCuisine": ["American", "Burgers", "Chicken"],
-    "telephone": "+1-804-690-8569",
+    "telephone": "+1-804-299-6605",
+    "contactPoint": {"@type": "ContactPoint", "telephone": "+1-804-690-8569", "contactType": "event booking"},
     "email": "Ron@strawberrystreetevents.com",
     "priceRange": "$",
     "address": {
@@ -127,6 +128,8 @@
     .open-card ul{list-style:none;border-top:1px dashed var(--line);margin-bottom:22px}
     .open-card li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
     .open-card li span:last-child{font-weight:700;color:var(--wine)}
+    .open-card .order-line{font-size:15px;color:var(--ink-2);margin:-6px 0 18px}
+    .open-card .order-line a{font-weight:700;color:var(--wine)}
     .open-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .open-card .row .btn{justify-content:center;padding:13px 16px}
     .stamp{position:absolute;top:-22px;right:-18px;width:96px;height:96px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);font-weight:800;font-style:italic;font-size:15px;line-height:1.05;transform:rotate(12deg);box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -379,7 +382,7 @@
       <a href="#services">Book an Event</a>
       <a href="#events">Our Work</a>
       <a href="#contact">Contact</a>
-      <a href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener" class="btn btn-wine btn-sm">Order Online</a>
+      <a href="tel:8042996605" class="btn btn-wine btn-sm">Order Ahead (804) 299-6605</a>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
   </div>
@@ -390,7 +393,7 @@
     <a href="#services">Book an Event</a>
     <a href="#events">Our Work</a>
     <a href="#contact">Contact</a>
-    <a href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener" class="btn btn-wine">Order Online</a>
+    <a href="tel:8042996605" class="btn btn-wine">Call to Order: (804) 299-6605</a>
   </nav>
 </header>
 
@@ -424,9 +427,10 @@
         <li><span>Nashville Hot Tenders &amp; Fries</span><span>$13.99</span></li>
         <li><span>Hand-Spun Milkshake</span><span>$6.99</span></li>
       </ul>
+      <p class="order-line">Order ahead: <a href="tel:8042996605">(804) 299-6605</a></p>
       <div class="row">
         <a class="btn btn-wine" href="https://www.google.com/maps/dir/?api=1&destination=16580+Mountain+Road+Montpelier+VA+23192" target="_blank" rel="noopener">Directions</a>
-        <a class="btn btn-line" href="#menu">Full Menu</a>
+        <a class="btn btn-line" href="tel:8042996605">Call to Order</a>
       </div>
     </aside>
   </div>
@@ -465,7 +469,7 @@
         <span class="eyebrow">The Menu</span>
         <h2 class="title">Made to order, <em>fast.</em></h2>
       </div>
-      <p>Everything on the truck, served at our Montpelier stop and at events. Order ahead online or walk up.</p>
+      <p>Everything on the truck, served at our Montpelier stop and at events. Call ahead and skip the wait, or walk up.</p>
     </div>
 
     <div class="chips rv" role="group" aria-label="Filter menu">
@@ -542,8 +546,8 @@
     </div>
 
     <div class="menu-cta rv">
-      <a href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener" class="btn btn-wine">Order Online</a>
-      <span>or walk up to the window, no account needed.</span>
+      <a href="tel:8042996605" class="btn btn-wine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call to Order: (804) 299-6605</a>
+      <span>Call ahead and it'll be ready when you pull up. Walk-ups welcome too.</span>
     </div>
   </div>
 </section>
@@ -558,11 +562,11 @@
         <ul class="loc-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>16580 Mountain Road</b><span>Montpelier, VA 23192</span></div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Hours &amp; upcoming stops</b><span>Posted on <a href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener">StreetFoodFinder</a> and <a href="https://www.facebook.com/profile.php?id=100063549100021" target="_blank" rel="noopener">Facebook</a></span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b><a href="tel:8046908569">(804) 690-8569</a></b><span>Call ahead for large orders</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b><a href="tel:8042996605">(804) 299-6605</a></b><span>Call to order ahead</span></div></li>
         </ul>
         <div class="ctas">
-          <a class="btn btn-cream" href="https://www.google.com/maps/dir/?api=1&destination=16580+Mountain+Road+Montpelier+VA+23192" target="_blank" rel="noopener">Get Directions</a>
-          <a class="btn btn-light" href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener">Check Hours</a>
+          <a class="btn btn-cream" href="tel:8042996605">Call to Order</a>
+          <a class="btn btn-light" href="https://www.google.com/maps/dir/?api=1&destination=16580+Mountain+Road+Montpelier+VA+23192" target="_blank" rel="noopener">Get Directions</a>
         </div>
       </div>
       <div class="map rv d1">
@@ -713,7 +717,7 @@
       <p>Tell us the date and headcount. We'll put together a setup that fits.</p>
     </div>
     <div class="btns rv d1">
-      <a href="tel:8046908569" class="btn btn-cream">Call (804) 690-8569</a>
+      <a href="tel:8046908569" class="btn btn-cream">Events: (804) 690-8569</a>
       <a href="#contact" class="btn btn-light">Send Details</a>
     </div>
   </div>
@@ -726,7 +730,8 @@
       <span class="eyebrow" style="color:var(--wine-bright)">Get in Touch</span>
       <h2 class="title">Let's <em>talk.</em></h2>
       <p class="c-lede">Planning a 200-person lunch or a 100,000-person festival? We'll get back to you fast.</p>
-      <a href="tel:8046908569" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Phone</small><b>(804) 690-8569</b></span></a>
+      <a href="tel:8046908569" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Events &amp; booking</small><b>(804) 690-8569</b></span></a>
+      <a href="tel:8042996605" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Montpelier orders</small><b>(804) 299-6605</b></span></a>
       <a href="mailto:Ron@strawberrystreetevents.com" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>Ron@strawberrystreetevents.com</b></span></a>
       <a href="https://instagram.com/strawberrystreetcatering" target="_blank" rel="noopener" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span><small>Instagram</small><b>@strawberrystreetcatering</b></span></a>
       <a href="https://www.facebook.com/profile.php?id=100063549100021" target="_blank" rel="noopener" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H6v4h2v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H15z"/></svg></span><span><small>Facebook</small><b>Strawberry Street on Facebook</b></span></a>
@@ -770,7 +775,7 @@
       </div>
       <div>
         <h4>Visit</h4>
-        <ul><li>16580 Mountain Road</li><li>Montpelier, VA 23192</li><li><a href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener">Hours &amp; stops</a></li></ul>
+        <ul><li>16580 Mountain Road</li><li>Montpelier, VA 23192</li><li><a href="tel:8042996605">Order: (804) 299-6605</a></li><li><a href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener">Hours &amp; stops</a></li></ul>
       </div>
       <div>
         <h4>Explore</h4>
@@ -778,7 +783,7 @@
       </div>
       <div>
         <h4>Contact</h4>
-        <ul><li><a href="tel:8046908569">(804) 690-8569</a></li><li><a href="mailto:Ron@strawberrystreetevents.com">Email Ron</a></li><li><a href="https://instagram.com/strawberrystreetcatering" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=100063549100021" target="_blank" rel="noopener">Facebook</a></li></ul>
+        <ul><li><a href="tel:8046908569">Events: (804) 690-8569</a></li><li><a href="mailto:Ron@strawberrystreetevents.com">Email Ron</a></li><li><a href="https://instagram.com/strawberrystreetcatering" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=100063549100021" target="_blank" rel="noopener">Facebook</a></li></ul>
       </div>
     </div>
     <div class="foot-bottom">
@@ -790,8 +795,8 @@
 
 <!-- Mobile action bar -->
 <nav class="mbar" aria-label="Quick actions">
-  <a href="tel:8046908569"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
-  <a href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener" class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7zM9 7V5a3 3 0 0 1 6 0v2"/></svg>Order</a>
+  <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</a>
+  <a href="tel:8042996605" class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call to Order</a>
   <a href="https://www.google.com/maps/dir/?api=1&destination=16580+Mountain+Road+Montpelier+VA+23192" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</a>
 </nav>
 
