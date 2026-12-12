@@ -232,7 +232,7 @@
 
     /* ── Stats band ── */
     .stats{background:var(--cream);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
-    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
     .stat{padding:48px 20px;text-align:center;border-right:1px solid var(--line)}
     .stat:last-child{border-right:none}
     .stat b{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(40px,5vw,60px);color:var(--wine);line-height:1;letter-spacing:-.02em}
@@ -296,6 +296,10 @@
     .mbar a svg{width:20px;height:20px}
     .mbar a.main{background:var(--wine)}
 
+    /* ── Missing-image fallback ── */
+    .noimg{background:linear-gradient(135deg,var(--wine),var(--wine-deep))!important;position:relative}
+    .noimg::before{content:'Strawberry Street';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-weight:700;font-size:20px;color:rgba(255,255,255,.35)}
+
     /* ── Lightbox ── */
     .lb{position:fixed;inset:0;z-index:2000;background:rgba(15,11,9,.94);display:none;align-items:center;justify-content:center;padding:24px}
     .lb.on{display:flex}
@@ -324,9 +328,7 @@
       .strip{grid-template-columns:1fr 1fr;grid-template-rows:220px 180px 180px}
       .strip figure:first-child{grid-column:span 2;grid-row:auto}
       .strip figure:nth-child(4){grid-column:span 2}
-      .stats-grid{grid-template-columns:1fr 1fr}
-      .stat:nth-child(2){border-right:none}
-      .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .stat{padding:36px 10px}
       .mbar{display:grid}
       body{padding-bottom:84px}
     }
@@ -639,7 +641,6 @@
   <div class="wrap stats-grid">
     <div class="stat"><b data-count="500" data-suffix="+">500+</b><span>Events Served</span></div>
     <div class="stat"><b data-count="100" data-suffix="K+">100K+</b><span>Guests Fed</span></div>
-    <div class="stat"><b data-count="8" data-suffix="">8</b><span>Major Festivals</span></div>
     <div class="stat"><b data-count="10" data-suffix="+">10+</b><span>Years Running</span></div>
   </div>
 </section>
@@ -790,6 +791,22 @@
   document.querySelectorAll('.gal img,.strip img').forEach(function(i){i.addEventListener('click',function(){open(i.src,i.alt)})});
   lb.addEventListener('click',close);
   addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+
+  // Missing images: hide logos/thumbs, swap big photos for a branded block
+  function broken(img){
+    if(img.closest('.track,.gal,.brand')){img.remove();return}
+    var box=img.closest('.svc-img,figure');
+    if(box){img.remove();box.classList.add('noimg');box.style.cursor='default'}
+  }
+  document.querySelectorAll('img').forEach(function(img){
+    if(img.complete&&img.naturalWidth===0&&img.getAttribute('src'))broken(img);
+    else img.addEventListener('error',function(){broken(img)});
+  });
+  document.querySelectorAll('.gal').forEach(function(g){
+    var check=function(){if(!g.querySelector('img')){var b=g.previousElementSibling;if(b)b.remove()}};
+    g.querySelectorAll('img').forEach(function(i){i.addEventListener('error',function(){setTimeout(check,0)})});
+    check();
+  });
 
   // Reveal
   var rv=document.querySelectorAll('.rv');
