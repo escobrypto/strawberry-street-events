@@ -1,6 +1,6 @@
 // ===== Menu data: default + saved copy (edited from /admin.html) =====
 const DEFAULT_MENU = {
-  "settings": { "feeRate": 0, "friesPrice": 2.99, "lunchStart": "11:00", "lunchEnd": "14:00" },
+  "settings": { "feeRate": 0, "friesPrice": 2.99, "lunchStart": "11:00", "lunchEnd": "14:00", "tips": true },
   "categories": [
     { "id": "burgers", "name": "Burgers & Hot Dogs", "note": "", "items": [
       { "id": "classic-burger", "name": "Classic Burger", "price": 7.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion & pickles.", "star": true },
@@ -81,7 +81,8 @@ function validateMenu(m) {
     feeRate: num(s.feeRate, 0, 10) ?? 0,
     friesPrice: num(s.friesPrice, 0, 20) ?? 2.99,
     lunchStart: hhmm(s.lunchStart, "11:00"),
-    lunchEnd: hhmm(s.lunchEnd, "14:00")
+    lunchEnd: hhmm(s.lunchEnd, "14:00"),
+    tips: s.tips !== false
   };
   const ids = new Set(), cats = [];
   for (const c of m.categories.slice(0, 20)) {

@@ -83,7 +83,7 @@ async function createCheckout(body, env, origin) {
   const payload = {
     idempotency_key: uuid(),
     order,
-    checkout_options: { redirect_url: site + "/?paid=1#montpelier", ask_for_shipping_address: false },
+    checkout_options: { redirect_url: site + "/?paid=1#montpelier", ask_for_shipping_address: false, allow_tipping: st.tips !== false },
     pre_populated_data: { buyer_phone_number: phone },
     payment_note: ("Pickup order for " + name + (event ? " (event lead)" : "") + " | " + info).slice(0, 500)
   };
