@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Menu admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+<style>
+  :root{--wine:#7E1F2E;--wine-d:#5E1521;--cream:#F7F0E4;--paper:#FBF8F2;--ink:#1D1714;--ink2:#4A403A;--ink3:#857A71;--line:rgba(29,23,20,.12)}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif}
+  button,input,textarea,select{font:inherit}
+  header{background:var(--wine);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+  header h1{margin:0;font:italic 700 22px 'Fraunces',serif}
+  header .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{border:1.5px solid transparent;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;min-height:44px;background:#fff;color:var(--wine)}
+  .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+  .btn.wine{background:var(--wine);color:#fff}
+  .btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+  .btn:disabled{opacity:.6;cursor:default}
+  main{max-width:980px;margin:0 auto;padding:20px 16px 120px}
+  .status{font-size:14px;font-weight:600}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  .login{max-width:380px;margin:80px auto}
+  .login h2{font:700 26px 'Fraunces',serif;margin:0 0 6px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:4px}
+  input[type=text],input[type=password],input[type=number],textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus{outline:2px solid var(--wine);outline-offset:1px}
+  textarea{min-height:56px;resize:vertical}
+  .err{color:#B4271F;font-weight:600;font-size:14px;margin-top:8px}
+  .ok{color:#1E6B2E}
+  .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .cat-head{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}
+  .cat-head .f{flex:1;min-width:200px}
+  .cat h2{font:700 20px 'Fraunces',serif;margin:0 0 12px;color:var(--wine)}
+  .item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+  .item.out{background:#f1eeea}
+  .item .top{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap}
+  .item .top b{font-size:16px}
+  .tools{display:flex;gap:6px;flex-wrap:wrap}
+  .flags{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+  .flags label{display:flex;gap:6px;align-items:center;font-weight:500;color:var(--ink);font-size:14.5px;margin:0;cursor:pointer;min-height:32px}
+  .flags input{width:18px;height:18px;accent-color:var(--wine)}
+  .flags .sold{color:#B4271F;font-weight:700}
+  .muted{color:var(--ink3);font-size:13.5px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:2px}
+  .tag.o{background:#e6e2dc;color:#555}.tag.l{background:#F6EBCB;color:#7a5a12}
+  .help{font-size:14px;color:var(--ink2)}
+  .help li{margin-bottom:4px}
+  @media(max-width:640px){.row,.grid3{grid-template-columns:minmax(0,1fr)}header h1{font-size:19px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Strawberry Street &middot; Menu admin</h1>
+  <div class="acts"><span class="status" id="status"></span><button class="btn" id="saveBtn" hidden>Save changes</button><button class="btn ghost sm" id="outBtn" hidden>Log out</button></div>
+</header>
+<main id="app">
+  <form class="card login" id="login">
+    <h2>Menu admin</h2>
+    <p class="muted">Change prices, mark items sold out, and add or remove items. Changes go live on the site as soon as you save.</p>
+    <label for="pw">Password</label>
+    <input type="password" id="pw" autocomplete="current-password" />
+    <div class="err" id="lerr"></div>
+    <p><button class="btn wine" type="submit" id="lbtn">Log in</button></p>
+  </form>
+</main>
+
+<script>
+{
+  const app = document.getElementById('app'), statusEl = document.getElementById('status'), saveBtn = document.getElementById('saveBtn'), outBtn = document.getElementById('outBtn');
+  let pw = '', menu = null, dirty = false, editable = true;
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const setStatus = (t, cls) => { statusEl.textContent = t; statusEl.className = 'status ' + (cls || ''); };
+  const markDirty = () => { dirty = true; setStatus('Unsaved changes'); };
+
+  async function api(body) {
+    const r = await fetch('/api/menu', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Something went wrong.');
+    return j;
+  }
+
+  async function login(p) {
+    const j = await api({ pw: p, check: true });
+    pw = p; editable = j.editable;
+    try { sessionStorage.setItem('sse-admin', p); } catch (e) {}
+    const g = await fetch('/api/menu', { cache: 'no-store' }).then(r => r.json());
+    menu = g.menu; saveBtn.hidden = false; outBtn.hidden = false; draw();
+    if (!editable) setStatus('Storage not connected', '');
+  }
+
+  document.getElementById('login').addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = document.getElementById('lbtn'), er = document.getElementById('lerr');
+    b.disabled = true; er.textContent = '';
+    try { await login(document.getElementById('pw').value); } catch (x) { er.textContent = x.message; b.disabled = false; }
+  });
+  outBtn.addEventListener('click', () => { try { sessionStorage.removeItem('sse-admin'); } catch (e) {} location.reload(); });
+  try { const s = sessionStorage.getItem('sse-admin'); if (s) login(s).catch(() => {}); } catch (e) {}
+
+  const FLAGS = [['soldOut', 'Sold out', 'sold'], ['lunchOnly', 'Lunch only (11–2)'], ['fries', 'Offer add fries'], ['hot', 'Hot tag'], ['star', '* undercooked note']];
+
+  function itemHTML(it, ci, ii) {
+    return `<div class="item${it.soldOut ? ' out' : ''}" data-c="${ci}" data-i="${ii}">
+      <div class="top"><b>${esc(it.name || 'New item')}${it.soldOut ? '<span class="tag o">Sold out</span>' : ''}${it.lunchOnly ? '<span class="tag l">Lunch only</span>' : ''}</b>
+        <div class="tools"><button class="btn ghost sm" data-act="up" aria-label="Move up">&uarr;</button><button class="btn ghost sm" data-act="down" aria-label="Move down">&darr;</button><button class="btn ghost sm" data-act="del">Delete</button></div></div>
+      <div class="row"><div><label>Name</label><input type="text" data-f="name" value="${esc(it.name)}" maxlength="80"></div>
+        <div><label>Price ($)</label><input type="number" data-f="price" value="${esc(it.price)}" step="0.01" min="0" inputmode="decimal"></div></div>
+      <div style="margin-top:10px"><label>Description</label><textarea data-f="desc" maxlength="300">${esc(it.desc)}</textarea></div>
+      <div style="margin-top:10px"><label>Flavors (comma separated, leave blank if none)</label><input type="text" data-f="flavors" value="${esc((it.flavors || []).join(', '))}"></div>
+      <div class="flags">${FLAGS.map(([k, l, c]) => `<label class="${c || ''}"><input type="checkbox" data-f="${k}" ${it[k] ? 'checked' : ''}> ${l}</label>`).join('')}</div>
+    </div>`;
+  }
+
+  function draw() {
+    const s = menu.settings;
+    app.innerHTML = `
+      ${editable ? '' : '<div class="card err">Menu storage isn\'t connected yet, so changes can\'t be saved. In Vercel, add an Upstash Redis database to this project (Storage tab), then redeploy.</div>'}
+      <div class="card">
+        <h2 style="font:700 20px Fraunces,serif;margin:0 0 12px">Settings</h2>
+        <div class="grid3">
+          <div><label>Online ordering fee (%)</label><input type="number" data-s="feeRate" value="${esc(s.feeRate)}" step="0.01" min="0" max="10"></div>
+          <div><label>Add fries price ($)</label><input type="number" data-s="friesPrice" value="${esc(s.friesPrice)}" step="0.01" min="0"></div>
+          <div><label>Lunch hours</label><div style="display:flex;gap:6px"><input type="text" data-s="lunchStart" value="${esc(s.lunchStart)}" aria-label="Lunch start"><input type="text" data-s="lunchEnd" value="${esc(s.lunchEnd)}" aria-label="Lunch end"></div><p class="muted" style="margin:4px 0 0">24-hour time, like 11:00 and 14:00</p></div>
+        </div>
+      </div>
+      ${menu.categories.map((c, ci) => `
+        <section class="card cat" data-c="${ci}">
+          <div class="cat-head">
+            <div class="f"><label>Category name</label><input type="text" data-cf="name" value="${esc(c.name)}" maxlength="60"></div>
+            <div class="tools"><button class="btn ghost sm" data-cact="up">&uarr;</button><button class="btn ghost sm" data-cact="down">&darr;</button><button class="btn ghost sm" data-cact="del">Delete category</button></div>
+          </div>
+          <div style="margin-bottom:12px"><label>Category note (optional)</label><input type="text" data-cf="note" value="${esc(c.note)}" maxlength="300"></div>
+          ${c.items.map((it, ii) => itemHTML(it, ci, ii)).join('')}
+          <button class="btn wine sm" data-cact="add">+ Add item to ${esc(c.name)}</button>
+        </section>`).join('')}
+      <p><button class="btn wine" id="addCat">+ Add category</button></p>
+      <div class="card help"><b>Tips</b><ul>
+        <li><b>Sold out</b> hides the add button on the site and blocks checkout for that item.</li>
+        <li><b>Lunch only</b> items can only be ordered for pickups during lunch hours.</li>
+        <li><b>Offer add fries</b> pops up the "Add fries?" question when someone adds that item.</li>
+        <li>Nothing changes on the site until you tap <b>Save changes</b>.</li></ul></div>`;
+  }
+
+  app.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.s) { menu.settings[t.dataset.s] = t.type === 'number' ? t.value : t.value.trim(); return markDirty(); }
+    const sec = t.closest('[data-c]'); if (!sec || !menu) return;
+    const c = menu.categories[+sec.dataset.c];
+    if (t.dataset.cf) { c[t.dataset.cf] = t.value; return markDirty(); }
+    const box = t.closest('.item'); if (!box || !t.dataset.f) return;
+    const it = c.items[+box.dataset.i], f = t.dataset.f;
+    if (t.type === 'checkbox') { it[f] = t.checked; markDirty(); draw(); return; }
+    it[f] = f === 'flavors' ? t.value.split(',').map(x => x.trim()).filter(Boolean) : t.value;
+    if (f === 'name') box.querySelector('.top b').firstChild.textContent = t.value || 'New item';
+    markDirty();
+  });
+
+  app.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !menu) return;
+    if (b.id === 'addCat') { menu.categories.push({ name: 'New category', note: '', items: [] }); markDirty(); draw(); return; }
+    const sec = b.closest('[data-c]'); if (!sec) return;
+    const ci = +sec.dataset.c, cats = menu.categories, c = cats[ci];
+    const swap = (arr, i, j) => { if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; };
+    if (b.dataset.cact === 'add') c.items.push({ name: '', price: 0, desc: '' });
+    else if (b.dataset.cact === 'up') swap(cats, ci, ci - 1);
+    else if (b.dataset.cact === 'down') swap(cats, ci, ci + 1);
+    else if (b.dataset.cact === 'del') { if (!confirmDel('the whole "' + c.name + '" category')) return; cats.splice(ci, 1); }
+    else if (b.dataset.act) {
+      const ii = +b.closest('.item').dataset.i;
+      if (b.dataset.act === 'up') swap(c.items, ii, ii - 1);
+      else if (b.dataset.act === 'down') swap(c.items, ii, ii + 1);
+      else if (b.dataset.act === 'del') { if (!confirmDel('"' + (c.items[ii].name || 'this item') + '"')) return; c.items.splice(ii, 1); }
+    } else return;
+    markDirty(); draw();
+  });
+  // In-page confirm (works everywhere, no browser popups)
+  let pending = null;
+  function confirmDel(what) {
+    if (pending === what) { pending = null; return true; }
+    pending = what; setStatus('Tap Delete again to remove ' + what); setTimeout(() => { if (pending === what) { pending = null; setStatus(dirty ? 'Unsaved changes' : ''); } }, 4000);
+    return false;
+  }
+
+  saveBtn.addEventListener('click', async () => {
+    saveBtn.disabled = true; setStatus('Saving...');
+    try { const j = await api({ pw, menu }); menu = j.menu; dirty = false; draw(); setStatus('Saved. Live on the site now.', 'ok'); }
+    catch (x) { setStatus(x.message); }
+    saveBtn.disabled = false;
+  });
+  addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+}
+</script>
+</body>
+</html>
