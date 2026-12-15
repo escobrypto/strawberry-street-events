@@ -939,6 +939,7 @@
       <div class="fg"><label for="oPhone">Phone</label><input id="oPhone" type="tel" autocomplete="tel" placeholder="(804) 555-0000" /></div>
       <div class="fg"><label for="oTime">Pickup time</label>
         <select id="oTime"><option>ASAP</option><option>In 15 minutes</option><option>In 30 minutes</option><option>In 45 minutes</option><option>In 1 hour</option><option>Later (put time in notes)</option></select></div>
+      <div class="fg" id="pwWrap" hidden><label for="oPw">Staff test code</label><input id="oPw" type="password" autocomplete="off" placeholder="Enter code" /></div>
       <label class="evt-opt"><input type="checkbox" id="oEvent" /> <span>I might want to book Strawberry Street for an event. Have someone reach out.</span></label>
       <div class="fg"><label for="oNotes">Notes</label><textarea id="oNotes" placeholder="Sauce on the side, allergies, etc. No substitutions, please."></textarea></div>
     </div>
@@ -1102,8 +1103,8 @@
       web.disabled=true;web.textContent='Opening secure checkout...';
       if(d.event){try{fetch(ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'EVENT LEAD from online order: '+d.name,name:d.name,phone:d.phone,order:d.lines.join('\n'),notes:'Ordered online and wants to talk about booking an event.'})})}catch(e){}}
       fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-        items:cart.map(function(i){return{n:i.n,o:i.o,q:i.q}}),name:d.name,phone:d.phone,time:d.time,notes:d.notes,event:d.event})})
-      .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.url)throw new Error(j.error||'');location.href=j.url})})
+        pw:(document.getElementById('oPw').value||(function(){try{return sessionStorage.getItem('sse-pw')||''}catch(e){return ''}})()),items:cart.map(function(i){return{n:i.n,o:i.o,q:i.q}}),name:d.name,phone:d.phone,time:d.time,notes:d.notes,event:d.event})})
+      .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(j.locked){var w=document.getElementById('pwWrap');w.hidden=false;document.getElementById('oPw').focus();throw new Error(j.error)}if(!r.ok||!j.url)throw new Error(j.error||'');try{sessionStorage.setItem('sse-pw',document.getElementById('oPw').value)}catch(e){}location.href=j.url})})
       .catch(function(e){err.textContent=(e&&e.message)||'Online checkout is down right now. Call (804) 299-6605 to order.';err.classList.add('on');web.disabled=false;payLabel()});
     });
 
