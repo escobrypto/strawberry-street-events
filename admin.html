@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<link rel="manifest" href="/admin.webmanifest" />
+<link rel="apple-touch-icon" href="/icons/admin-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="SSE Admin" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#7E1F2E" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Menu admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,7 +20,7 @@
   *{box-sizing:border-box;min-width:0}
   body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif}
   button,input,textarea,select{font:inherit}
-  header{background:var(--wine);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+  header{background:var(--wine);color:#fff;padding:calc(16px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 16px calc(20px + env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
   header h1{margin:0;font:italic 700 22px 'Fraunces',serif}
   header .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .btn{border:1.5px solid transparent;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;min-height:44px;background:#fff;color:var(--wine)}
@@ -21,7 +28,10 @@
   .btn.wine{background:var(--wine);color:#fff}
   .btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
   .btn:disabled{opacity:.6;cursor:default}
-  main{max-width:980px;margin:0 auto;padding:20px 16px 120px}
+  main{max-width:980px;margin:0 auto;padding:20px 16px calc(120px + env(safe-area-inset-bottom))}
+  .keep{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);margin-top:12px}
+  .keep input{width:18px;height:18px;accent-color:var(--wine)}
+  .a2hs{margin-top:16px;padding:12px 14px;background:var(--cream);border-radius:10px;font-size:14px;color:var(--ink2)}
   .status{font-size:14px;font-weight:600}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
   .login{max-width:380px;margin:80px auto}
@@ -66,8 +76,10 @@
     <p class="muted">Change prices, mark items sold out, and add or remove items. Changes go live on the site as soon as you save.</p>
     <label for="pw">Password</label>
     <input type="password" id="pw" autocomplete="current-password" />
+    <label class="keep"><input type="checkbox" id="keep" checked> Keep me logged in on this device</label>
     <div class="err" id="lerr"></div>
     <p><button class="btn wine" type="submit" id="lbtn">Log in</button></p>
+    <div class="a2hs" id="a2hs" hidden><b>Make it an app:</b> in Safari, tap the Share button, then <b>Add to Home Screen</b>.</div>
   </form>
 </main>
 
@@ -89,7 +101,7 @@
   async function login(p) {
     const j = await api({ pw: p, check: true });
     pw = p; editable = j.editable;
-    try { sessionStorage.setItem('sse-admin', p); } catch (e) {}
+    try { (document.getElementById('keep') && !document.getElementById('keep').checked ? sessionStorage : localStorage).setItem('sse-admin', p); } catch (e) {}
     const g = await fetch('/api/menu', { cache: 'no-store' }).then(r => r.json());
     menu = g.menu; saveBtn.hidden = false; outBtn.hidden = false; draw();
     if (!editable) setStatus('Storage not connected', '');
@@ -101,8 +113,10 @@
     b.disabled = true; er.textContent = '';
     try { await login(document.getElementById('pw').value); } catch (x) { er.textContent = x.message; b.disabled = false; }
   });
-  outBtn.addEventListener('click', () => { try { sessionStorage.removeItem('sse-admin'); } catch (e) {} location.reload(); });
-  try { const s = sessionStorage.getItem('sse-admin'); if (s) login(s).catch(() => {}); } catch (e) {}
+  outBtn.addEventListener('click', () => { try { sessionStorage.removeItem('sse-admin'); localStorage.removeItem('sse-admin'); } catch (e) {} location.reload(); });
+  try { const s = localStorage.getItem('sse-admin') || sessionStorage.getItem('sse-admin'); if (s) login(s).catch(() => { try { localStorage.removeItem('sse-admin'); } catch (e) {} }); } catch (e) {}
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (!standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)) document.getElementById('a2hs').hidden = false;
 
   const FLAGS = [['soldOut', 'Sold out', 'sold'], ['lunchOnly', 'Lunch only (11–2)'], ['fries', 'Offer add fries'], ['hot', 'Hot tag'], ['star', '* undercooked note']];
 
