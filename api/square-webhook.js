@@ -29,7 +29,7 @@ async function handleSquareEvent(rawBody, env) {
   const total = money((pay.total_money || pay.amount_money || { amount: 0 }).amount);
   const lead = /WANTS TO BOOK AN EVENT|event lead/i.test((pd.note || "") + (pay.note || ""));
   const body = [
-    "Pickup: " + (pd.schedule_type === "SCHEDULED" && pd.pickup_at ? new Date(pd.pickup_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) : "ASAP"),
+    "Pickup: " + (pd.schedule_type === "SCHEDULED" && pd.pickup_at ? new Date(pd.pickup_at).toLocaleString("en-US", { weekday: "short", month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) : "ASAP"),
     ...items,
     pd.note ? "Notes: " + pd.note : "",
     lead ? "** WANTS TO BOOK AN EVENT - call them **" : "",
