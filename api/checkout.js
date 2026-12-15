@@ -95,6 +95,8 @@ function bucket(ms) { return new Date(Math.floor(ms / (SLOT_MIN * 60000)) * SLOT
 // "ASAP": only while the truck is open and the pickup (now + 15 min) lands before the cutoff
 function asapTime(env, now) {
   const at = now + LEAD_MIN * 60000;
+  // Testing switch: FORCE_OPEN=1 in Vercel makes ASAP available any time. Delete it when done.
+  if (String(env.FORCE_OPEN || "") === "1") return at;
   const pn = nyParts(new Date(now)), pa = nyParts(new Date(at));
   const key = pn.year + "-" + pn.month + "-" + pn.day;
   if (String(env.CLOSED_DATES || "").split(",").map(x => x.trim()).includes(key)) return null;
