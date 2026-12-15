@@ -446,6 +446,8 @@
     .qty button{width:32px;height:30px;border:none;background:transparent;font-size:17px;color:var(--ink)}
     .qty span{min-width:22px;text-align:center;font-weight:600;font-size:14px}
     .empty{text-align:center;color:var(--ink-3);padding:48px 0}
+    .dr-rows{padding-top:16px;font-size:14.5px;color:var(--ink-2)}
+    .dr-rows div{display:flex;justify-content:space-between;padding:3px 0}
     .dr-sum{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px;font-weight:600}
     .dr-sum b{font-family:var(--serif);font-size:24px;color:var(--wine)}
     .dr-note{font-size:13px;color:var(--ink-3);margin-bottom:18px}
@@ -930,8 +932,9 @@
   <div class="dr-body" id="drBody">
     <div id="cartList"></div>
     <div id="cartForm">
-      <div class="dr-sum"><span>Subtotal</span><b id="cartTotal">$0.00</b></div>
-      <p class="dr-note">Pickup at 16580 Mountain Road, Montpelier. Tax added at checkout. Secure payment by Square.</p>
+      <div class="dr-rows"><div><span>Subtotal</span><span id="cartSub">$0.00</span></div><div><span>Sales tax (6%)</span><span id="cartTax">$0.00</span></div></div>
+      <div class="dr-sum"><span>Total</span><b id="cartTotal">$0.00</b></div>
+      <p class="dr-note">Pickup at 16580 Mountain Road, Montpelier. Secure payment by Square.</p>
       <div class="fg"><label for="oName">Name for the order</label><input id="oName" autocomplete="name" placeholder="Jane" /></div>
       <div class="fg"><label for="oPhone">Phone</label><input id="oPhone" type="tel" autocomplete="tel" placeholder="(804) 555-0000" /></div>
       <div class="fg"><label for="oTime">Pickup time</label>
@@ -992,12 +995,14 @@
   document.querySelectorAll('[data-open-menu]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openPanel('menu');document.getElementById('menu').scrollIntoView({behavior:'smooth'})})});
   // ===== Online ordering =====
   (function(){
-    var TRUCK='+18042996605', ENDPOINT='https://formspree.io/f/mjgeplvk', KEY='sse-cart-v1';
+    var TAX=0.06, TRUCK='+18042996605', ENDPOINT='https://formspree.io/f/mjgeplvk', KEY='sse-cart-v1';
     var cart=[]; try{cart=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
     function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
     function money(n){return '$'+n.toFixed(2)}
     function count(){return cart.reduce(function(a,i){return a+i.q},0)}
-    function total(){return cart.reduce(function(a,i){return a+i.q*i.p},0)}
+    function sub(){return cart.reduce(function(a,i){return a+i.q*i.p},0)}
+    function tax(){return Math.round(sub()*TAX*100)/100}
+    function total(){return Math.round((sub()+tax())*100)/100}
 
     // Put an add button on every menu item
     document.querySelectorAll('.menu .item').forEach(function(it){
@@ -1048,9 +1053,9 @@
       var fab=document.getElementById('cartFab');fab.classList.toggle('show',!drawer.classList.contains('on'));fab.classList.toggle('is-empty',!n);
       document.getElementById('fabLbl').textContent=n?'View order':'Order Food Online';fab.setAttribute('aria-label',n?'View your order':'Order food online');
       document.querySelectorAll('[data-order-label]').forEach(function(l){l.textContent=n?'View Order ('+n+')':'Order Food'});
-      document.getElementById('cartTotal').textContent=money(total());
+      document.getElementById('cartSub').textContent=money(sub());document.getElementById('cartTax').textContent=money(tax());document.getElementById('cartTotal').textContent=money(total());
       form.style.display=n?'':'none';foot.style.display=n?'':'none';
-      var wb=document.getElementById('sendWeb');if(wb&&!wb.disabled)wb.textContent='Checkout \u00b7 '+money(total())+' + tax';
+      var wb=document.getElementById('sendWeb');if(wb&&!wb.disabled)wb.textContent='Checkout \u00b7 '+money(total());
       if(!n){list.innerHTML='<div class="empty">Your order is empty.<br><a href="#menu" style="color:var(--wine);font-weight:600" data-close>Browse the menu &rarr;</a></div>';return}
       list.innerHTML=cart.map(function(i,ix){return '<div class="ci"><div><b>'+esc(i.n)+'</b>'+(i.o?'<small>'+esc(i.o)+'</small>':'')+
         '<div class="qty"><button data-d="-1" data-i="'+ix+'" aria-label="Less">&minus;</button><span>'+i.q+'</span><button data-d="1" data-i="'+ix+'" aria-label="More">+</button></div></div><div class="amt">'+money(i.p*i.q)+'</div></div>'}).join('');
@@ -1091,7 +1096,7 @@
     }
 
     var web=document.getElementById('sendWeb');
-    function payLabel(){web.textContent='Checkout · '+money(total())+' + tax'}
+    function payLabel(){web.textContent='Checkout · '+money(total())}
     web.addEventListener('click',function(){
       var d=details();if(!d)return;
       web.disabled=true;web.textContent='Opening secure checkout...';
