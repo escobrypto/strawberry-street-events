@@ -129,6 +129,7 @@
           <div><label>Add fries price ($)</label><input type="number" data-s="friesPrice" value="${esc(s.friesPrice)}" step="0.01" min="0"></div>
           <div><label>Lunch hours</label><div style="display:flex;gap:6px"><input type="text" data-s="lunchStart" value="${esc(s.lunchStart)}" aria-label="Lunch start"><input type="text" data-s="lunchEnd" value="${esc(s.lunchEnd)}" aria-label="Lunch end"></div><p class="muted" style="margin:4px 0 0">24-hour time, like 11:00 and 14:00</p></div>
         </div>
+        <div class="flags"><label><input type="checkbox" data-s="tips" ${s.tips !== false ? 'checked' : ''}> Ask for a tip at checkout</label></div>
       </div>
       ${menu.categories.map((c, ci) => `
         <section class="card cat" data-c="${ci}">
@@ -150,7 +151,7 @@
 
   app.addEventListener('input', e => {
     const t = e.target;
-    if (t.dataset.s) { menu.settings[t.dataset.s] = t.type === 'number' ? t.value : t.value.trim(); return markDirty(); }
+    if (t.dataset.s) { menu.settings[t.dataset.s] = t.type === 'checkbox' ? t.checked : t.type === 'number' ? t.value : t.value.trim(); return markDirty(); }
     const sec = t.closest('[data-c]'); if (!sec || !menu) return;
     const c = menu.categories[+sec.dataset.c];
     if (t.dataset.cf) { c[t.dataset.cf] = t.value; return markDirty(); }
