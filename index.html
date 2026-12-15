@@ -34,6 +34,10 @@
     },
     "hasMenu": "#menu",
     "acceptsReservations": false,
+    "openingHoursSpecification": [
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Thursday","Friday","Saturday"], "opens": "11:00", "closes": "14:00"},
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Thursday","Friday","Saturday"], "opens": "16:00", "closes": "19:00"}
+    ],
     "sameAs": ["https://streetfoodfinder.com/strawberrystreet", "https://strawberrystreetcatering.com", "https://instagram.com/strawberrystreetcatering", "https://www.facebook.com/profile.php?id=100063549100021"]
   }
   </script>
@@ -357,6 +361,7 @@
     .truck-head{margin-bottom:24px}
     .truck-head h2.title{margin:14px 0 10px}
     .truck-head p{font-size:16px;color:var(--ink-2)}
+    .truck-head .hrs{margin-top:6px;color:var(--ink)}
     .truck .wrap{position:relative;z-index:3}
     .truck .truck-bar{border:2px solid var(--wine)}
     .truck-bar{box-shadow:0 10px 40px rgba(29,23,20,.06)}
@@ -446,6 +451,7 @@
     .qty button{width:32px;height:30px;border:none;background:transparent;font-size:17px;color:var(--ink)}
     .qty span{min-width:22px;text-align:center;font-weight:600;font-size:14px}
     .empty{text-align:center;color:var(--ink-3);padding:48px 0}
+    .slot-note{font-size:12.5px;color:var(--ink-3);margin-top:6px}
     .dr-rows{padding-top:16px;font-size:14.5px;color:var(--ink-2)}
     .dr-rows div{display:flex;justify-content:space-between;padding:3px 0}
     .dr-sum{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px;font-weight:600}
@@ -576,10 +582,11 @@
       <span class="open-tag"><i></i>Now open</span>
       <h2 class="title">Now open in <em>Montpelier.</em></h2>
       <p>Our food truck at 16580 Mountain Road, Montpelier, VA &middot; <a href="tel:8042996605" style="color:var(--wine);font-weight:600">(804) 299-6605</a></p>
+      <p class="hrs"><strong>Wed&ndash;Sat</strong> &middot; 11 AM&ndash;2 PM &amp; 4&ndash;7 PM</p>
     </div>
 <aside class="order-card rv" aria-label="Order online">
       <div class="truck-id">
-                <div><h3>Order online for pickup</h3><p>Pay online, skip the line. Ready when you pull up.</p></div>
+                <div><h3>Order online for pickup</h3><p>Pick a pickup time, pay online, skip the line. Wed&ndash;Sat, 11&ndash;2 &amp; 4&ndash;7.</p></div>
       </div>
       <div class="truck-btns">
         <a href="#menu" class="btn btn-wine" data-open-menu>Full Menu &amp; Order</a>
@@ -677,7 +684,7 @@
       <div class="tx-body tx-loc">
         <div class="tx-loclist"><ul class="loc-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>16580 Mountain Road</b><span>Montpelier, VA 23192</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Hours &amp; upcoming stops</b><span>Posted on <a href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener">StreetFoodFinder</a> and <a href="https://www.facebook.com/profile.php?id=100063549100021" target="_blank" rel="noopener">Facebook</a></span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Wed&ndash;Sat: 11 AM&ndash;2 PM &amp; 4&ndash;7 PM</b><span>Closed Sun&ndash;Tue. Special stops posted on <a href="https://www.facebook.com/profile.php?id=100063549100021" target="_blank" rel="noopener">Facebook</a>.</span></div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b><a href="tel:8042996605">(804) 299-6605</a></b><span>Call to order ahead</span></div></li>
         </ul></div>
         <div class="map"><iframe title="Map to 16580 Mountain Road, Montpelier, VA" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=16580+Mountain+Road,+Montpelier,+VA+23192&output=embed"></iframe></div>
@@ -937,8 +944,7 @@
       <p class="dr-note">Pickup at 16580 Mountain Road, Montpelier. Secure payment by Square.</p>
       <div class="fg"><label for="oName">Name for the order</label><input id="oName" autocomplete="name" placeholder="Jane" /></div>
       <div class="fg"><label for="oPhone">Phone</label><input id="oPhone" type="tel" autocomplete="tel" placeholder="(804) 555-0000" /></div>
-      <div class="fg"><label for="oTime">Pickup time</label>
-        <select id="oTime"><option>ASAP</option><option>In 15 minutes</option><option>In 30 minutes</option><option>In 45 minutes</option><option>In 1 hour</option><option>Later (put time in notes)</option></select></div>
+      <div class="fg"><label for="oTime">Pickup time</label><select id="oTime"><option value="">Loading pickup times...</option></select><p class="slot-note" id="slotNote">Open Wed&ndash;Sat, 11&ndash;2 &amp; 4&ndash;7. Schedule up to a week ahead.</p></div>
       <div class="fg" id="pwWrap" hidden><label for="oPw">Staff test code</label><input id="oPw" type="password" autocomplete="off" placeholder="Enter code" /></div>
       <label class="evt-opt"><input type="checkbox" id="oEvent" /> <span>I might want to book Strawberry Street for an event. Have someone reach out.</span></label>
       <div class="fg"><label for="oNotes">Notes</label><textarea id="oNotes" placeholder="Sauce on the side, allergies, etc. No substitutions, please."></textarea></div>
@@ -1066,7 +1072,20 @@
       if(e.target.closest('[data-close]'))closeD()});
 
     var drawer=document.getElementById('drawer'),bg=document.getElementById('drBg');
-    function openD(){drawer.classList.add('on');bg.classList.add('on');drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';render()}
+    var slotsAt=0;
+    function loadSlots(force){
+      var sel=document.getElementById('oTime');if(!force&&Date.now()-slotsAt<60000)return;
+      var keep=sel.value;slotsAt=Date.now();
+      fetch('/api/slots',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+        var sl=(j&&j.slots)||[],asap=j&&j.asap;
+        if(!sl.length&&!asap){sel.innerHTML='<option value="">No pickup times open right now</option>';document.getElementById('slotNote').innerHTML='Online ordering is full or closed right now. Call <a href="tel:8042996605">(804) 299-6605</a>. Open Wed&ndash;Sat, 11&ndash;2 &amp; 4&ndash;7.';return}
+        var groups={},order=[];sl.forEach(function(x){if(!groups[x.day]){groups[x.day]=[];order.push(x.day)}groups[x.day].push(x)});
+        sel.innerHTML=(asap?'<option value="asap">'+esc(asap.time)+'</option>':'<option value="">Choose a pickup time</option>')+order.map(function(dy){return '<optgroup label="'+esc(dy)+'">'+groups[dy].map(function(x){return '<option value="'+esc(x.t)+'">'+esc(x.day.replace(',','')+' \u00b7 '+x.time)+'</option>'}).join('')+'</optgroup>'}).join('');
+        if(keep&&sel.querySelector('option[value="'+keep+'"]'))sel.value=keep;
+        document.getElementById('slotNote').innerHTML=asap?'Order now for pickup in about 15 minutes, or schedule a later time.':'Open Wed&ndash;Sat, 11&ndash;2 &amp; 4&ndash;7. Schedule up to a week ahead.';
+      }).catch(function(){slotsAt=0;sel.innerHTML='<option value="">Couldn\'t load pickup times</option>';document.getElementById('slotNote').innerHTML='Refresh to try again, or call <a href="tel:8042996605">(804) 299-6605</a>.'});
+    }
+    function openD(){drawer.classList.add('on');bg.classList.add('on');drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';render();if(count())loadSlots()}
     function closeD(){drawer.classList.remove('on');bg.classList.remove('on');drawer.setAttribute('aria-hidden','true');document.body.style.overflow='';render()}
     document.querySelectorAll('[data-open-cart]').forEach(function(b){b.addEventListener('click',openD)});
     document.getElementById('cartFab').addEventListener('click',function(){if(count())openD();else{var d=document.getElementById('menu');d.open=true;d.scrollIntoView({behavior:'smooth'})}});
@@ -1080,10 +1099,11 @@
 
     function details(){
       var name=document.getElementById('oName').value.trim(),phone=document.getElementById('oPhone').value.trim();
+      if(!document.getElementById('oTime').value){err.textContent='Pick a pickup time.';err.classList.add('on');document.getElementById('oTime').focus();return null}
       if(!name||phone.replace(/\D/g,'').length<10){err.textContent='Add your name and a 10-digit phone number.';err.classList.add('on');(name?document.getElementById('oPhone'):document.getElementById('oName')).focus();return null}
       err.classList.remove('on');
       var lines=cart.map(function(i){return i.q+'x '+i.n+(i.o?' ('+i.o+')':'')+' - '+money(i.p*i.q)});
-      return {event:document.getElementById('oEvent').checked,name:name,phone:phone,time:document.getElementById('oTime').value,notes:document.getElementById('oNotes').value.trim(),lines:lines,total:money(total())};
+      return {event:document.getElementById('oEvent').checked,name:name,phone:phone,slot:document.getElementById('oTime').value,time:(function(){var o=document.getElementById('oTime').selectedOptions[0];return o&&o.value?o.textContent.trim():''})(),notes:document.getElementById('oNotes').value.trim(),lines:lines,total:money(total())};
     }
     function message(d){return 'PICKUP ORDER - Strawberry Street\nName: '+d.name+'\nPhone: '+d.phone+'\nPickup: '+d.time+'\n\n'+d.lines.join('\n')+'\n\nSubtotal: '+d.total+' (pay at pickup)'+(d.notes?'\nNotes: '+d.notes:'')+(d.event?'\n** Interested in booking an event - please follow up **':'')}
 
@@ -1103,8 +1123,8 @@
       web.disabled=true;web.textContent='Opening secure checkout...';
       if(d.event){try{fetch(ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'EVENT LEAD from online order: '+d.name,name:d.name,phone:d.phone,order:d.lines.join('\n'),notes:'Ordered online and wants to talk about booking an event.'})})}catch(e){}}
       fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-        pw:(document.getElementById('oPw').value||(function(){try{return sessionStorage.getItem('sse-pw')||''}catch(e){return ''}})()),items:cart.map(function(i){return{n:i.n,o:i.o,q:i.q}}),name:d.name,phone:d.phone,time:d.time,notes:d.notes,event:d.event})})
-      .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(j.locked){var w=document.getElementById('pwWrap');w.hidden=false;document.getElementById('oPw').focus();throw new Error(j.error)}if(!r.ok||!j.url)throw new Error(j.error||'');try{sessionStorage.setItem('sse-pw',document.getElementById('oPw').value)}catch(e){}location.href=j.url})})
+        pw:(document.getElementById('oPw').value||(function(){try{return sessionStorage.getItem('sse-pw')||''}catch(e){return ''}})()),items:cart.map(function(i){return{n:i.n,o:i.o,q:i.q}}),name:d.name,phone:d.phone,slot:d.slot,notes:d.notes,event:d.event})})
+      .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(j.locked){var w=document.getElementById('pwWrap');w.hidden=false;document.getElementById('oPw').focus();throw new Error(j.error)}if(j.reslot)loadSlots(true);if(!r.ok||!j.url)throw new Error(j.error||'');try{sessionStorage.setItem('sse-pw',document.getElementById('oPw').value)}catch(e){}location.href=j.url})})
       .catch(function(e){err.textContent=(e&&e.message)||'Online checkout is down right now. Call (804) 299-6605 to order.';err.classList.add('on');web.disabled=false;payLabel()});
     });
 
