@@ -425,6 +425,9 @@
     .item.out .item-name,.item.out .price,.item.out p{opacity:.5}
     .tag-lunch{color:#7a5a12!important;background:#F6EBCB!important}
     .tag-out{color:#555!important;background:#e6e2dc!important}
+.pickup-only{display:flex;gap:10px;align-items:flex-start;background:#FFF6E0;border:1.5px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14.5px;color:var(--ink)}
+    .pickup-only svg{width:20px;height:20px;flex-shrink:0;color:var(--wine);margin-top:1px}
+    .pickup-only.sm{margin:16px 0 4px;font-size:14px}
     .fries-ask{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;background:#FBF1F2;border:1px solid rgba(126,31,46,.2);border-radius:10px;font-size:14px;font-weight:600;color:var(--wine)}
     .fries-ask[hidden]{display:none}
     .fries-ask span{flex:1;min-width:160px}
@@ -538,7 +541,7 @@
 <body>
 
 <div class="announce">
-  <a href="#menu" data-order><span class="pulse" aria-hidden="true"></span><span><strong>Now taking online orders</strong><span class="hide-sm"> for pickup in Montpelier</span></span><u>Order now &rarr;</u></a>
+  <a href="#menu" data-order><span class="pulse" aria-hidden="true"></span><span><strong>Online ordering</strong> for pickup at our Montpelier truck</span><u>Order now &rarr;</u></a>
 </div>
 
 <header class="hdr" id="hdr">
@@ -578,7 +581,7 @@
       <p class="lede rv d2">Full-service food and beverage for festivals, fairs, corporate days and private events. Ten years of feeding Virginia's biggest crowds.</p>
       <div class="hero-ctas rv d3">
         <a href="#contact" class="btn btn-wine">Book Your Event</a>
-        <a href="#menu" class="btn btn-cream" data-order>Order Food Online &rarr;</a>
+        <a href="#menu" class="btn btn-cream" data-order>Order for Montpelier Pickup &rarr;</a>
       </div>
       <div class="proof rv d3">
         <div><b>500+</b><span>Events served</span></div>
@@ -600,7 +603,7 @@
     </div>
 <aside class="order-card rv" aria-label="Order online">
       <div class="truck-id">
-                <div><h3>Order online for pickup</h3><p>Pick a pickup time, pay online, skip the line. Wed&ndash;Sat, 11&ndash;2 &amp; 4&ndash;7.</p></div>
+                <div><h3>Order online for pickup</h3><p><strong>Montpelier truck only</strong> &middot; 16580 Mountain Road. Pick a time, pay online, skip the line. Wed&ndash;Sat, 11&ndash;2 &amp; 4&ndash;7.</p></div>
       </div>
       <div class="truck-btns">
         <a href="#menu" class="btn btn-wine" data-open-menu>Full Menu &amp; Order</a>
@@ -611,6 +614,7 @@
     <details class="tx menu" id="menu">
       <summary><span>Full menu &middot; <span id="menuCount">33 items</span></span><i aria-hidden="true"></i></summary>
       <div class="tx-body">
+    <div class="pickup-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Online orders are for pickup at our Montpelier truck only</strong>, 16580 Mountain Road, Montpelier, VA. We can&rsquo;t fill online orders at festivals or other events.</span></div>
     <p class="tx-lede">Tap <strong>+</strong> to build your order, pay online, and skip the line at pickup.</p>
     <div class="chips" id="menuChips" role="group" aria-label="Filter menu"></div>
     <div class="menu-grid" id="menuGrid"></div>
@@ -881,17 +885,18 @@
   <a href="#contact" class="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book Event</a>
 </nav>
 
-<button class="cart-fab show" id="cartFab" type="button" aria-label="Order food online"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7zM9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="n" id="cartN">0</span><span id="fabLbl">Order Food Online</span><span id="cartFabTotal"></span></button>
+<button class="cart-fab show" id="cartFab" type="button" aria-label="Order food online"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7zM9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="n" id="cartN">0</span><span id="fabLbl">Order for Pickup</span><span id="cartFabTotal"></span></button>
 
 <div class="dr-bg" id="drBg"></div>
 <aside class="drawer" id="drawer" aria-label="Your order" aria-hidden="true">
   <div class="dr-head"><h3>Your order</h3><button class="dr-x" id="drX" aria-label="Close">&times;</button></div>
   <div class="dr-body" id="drBody">
+    <div class="pickup-only sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Pickup only at our Montpelier truck</strong><br>16580 Mountain Road, Montpelier, VA</span></div>
     <div id="cartList"></div>
     <div id="cartForm">
       <div class="dr-rows"><div><span>Subtotal</span><span id="cartSub">$0.00</span></div><div id="feeRow"><span id="feeLbl">Online ordering fee</span><span id="cartFee">$0.00</span></div><div><span>Sales tax (6%)</span><span id="cartTax">$0.00</span></div></div>
       <div class="dr-sum"><span>Total</span><b id="cartTotal">$0.00</b></div>
-      <p class="dr-note">Pickup at 16580 Mountain Road, Montpelier. Secure payment by Square<span id="tipNote">. You can add a tip on the next screen</span>.</p>
+      <p class="dr-note">Pickup only at 16580 Mountain Road, Montpelier. No delivery. Secure payment by Square<span id="tipNote">. You can add a tip on the next screen</span>.</p>
       <div class="fg"><label for="oName">Name for the order</label><input id="oName" autocomplete="name" placeholder="Jane" /></div>
       <div class="fg"><label for="oPhone">Phone</label><input id="oPhone" type="tel" autocomplete="tel" placeholder="(804) 555-0000" /></div>
       <div class="fg"><label for="oTime">Pickup time</label><select id="oTime"><option value="">Loading pickup times...</option></select><p class="slot-note" id="slotNote">Open Wed&ndash;Sat, 11&ndash;2 &amp; 4&ndash;7. Schedule up to a week ahead.</p></div>
@@ -1034,7 +1039,7 @@
       document.getElementById('cartN').textContent=n;
       document.getElementById('cartFabTotal').textContent=money(total());
       var fab=document.getElementById('cartFab');fab.classList.toggle('show',!drawer.classList.contains('on'));fab.classList.toggle('is-empty',!n);
-      document.getElementById('fabLbl').textContent=n?'View order':'Order Food Online';fab.setAttribute('aria-label',n?'View your order':'Order food online');
+      document.getElementById('fabLbl').textContent=n?'View order':'Order for Pickup';fab.setAttribute('aria-label',n?'View your order':'Order food online');
       document.querySelectorAll('[data-order-label]').forEach(function(l){l.textContent=n?'View Order ('+n+')':'Order Food'});
       document.getElementById('cartSub').textContent=money(sub());
       document.getElementById('feeRow').hidden=!feeRate();
@@ -1096,7 +1101,7 @@
         'Your order went straight to the truck. Give your name at the window. Questions? Call (804) 299-6605.'+
         '</p><a class="btn btn-line" style="margin-bottom:20px" href="https://www.google.com/maps/dir/?api=1&destination=16580+Mountain+Road+Montpelier+VA+23192" target="_blank" rel="noopener">Get Directions</a><a href="#contact" class="upsell" data-close><span><b>Planning an event?</b>We bring this same food to festivals, offices and parties.</span><em>Book us &rarr;</em></a></div>';
       form.style.display='none';foot.style.display='none';
-      var fb=document.getElementById('cartFab');fb.classList.add('is-empty');document.getElementById('fabLbl').textContent='Order Food Online';document.getElementById('cartN').textContent=0;document.querySelectorAll('[data-order-label]').forEach(function(l){l.textContent='Order Food'});
+      var fb=document.getElementById('cartFab');fb.classList.add('is-empty');document.getElementById('fabLbl').textContent='Order for Pickup';document.getElementById('cartN').textContent=0;document.querySelectorAll('[data-order-label]').forEach(function(l){l.textContent='Order Food'});
     }
 
     var web=document.getElementById('sendWeb');
