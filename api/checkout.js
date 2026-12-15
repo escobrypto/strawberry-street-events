@@ -70,7 +70,10 @@ async function createCheckout(body, env, origin) {
     note: [time !== "ASAP" ? "Pickup: " + time : "", notes, event ? "WANTS TO BOOK AN EVENT - FOLLOW UP" : ""].filter(Boolean).join(" | ").slice(0, 500) || undefined };
   if (MINUTES[time]) { pickup.schedule_type = "SCHEDULED"; pickup.pickup_at = new Date(Date.now() + MINUTES[time] * 60000).toISOString(); }
 
-  const order = { location_id: env.SQUARE_LOCATION_ID, line_items, fulfillments: [{ type: "PICKUP", state: "PROPOSED", pickup_details: pickup }] };
+  // Put notes on the ticket itself so they show in Square POS, kitchen tickets and receipts
+  const info = [time && time !== "ASAP" ? "PICKUP " + time.toUpperCase() : "", notes ? "NOTE: " + notes : "", event ? "WANTS TO BOOK AN EVENT" : ""].filter(Boolean).join(" | ");
+  if (info) line_items[0].note = info.slice(0, 500);
+  const order = { location_id: env.SQUARE_LOCATION_ID, ticket_name: ("Web - " + name).slice(0, 30), line_items, fulfillments: [{ type: "PICKUP", state: "PROPOSED", pickup_details: pickup }] };
   const rate = parseFloat(env.TAX_RATE || "0");
   if (rate > 0) order.taxes = [{ uid: "sales-tax", name: "Sales Tax", percentage: String(rate), scope: "ORDER" }];
 
@@ -80,7 +83,7 @@ async function createCheckout(body, env, origin) {
     order,
     checkout_options: { redirect_url: site + "/?paid=1#montpelier", ask_for_shipping_address: false },
     pre_populated_data: { buyer_phone_number: phone },
-    payment_note: ("Pickup order for " + name + (event ? " (event lead)" : "")).slice(0, 500)
+    payment_note: ("Pickup order for " + name + (event ? " (event lead)" : "") + (info ? " | " + info : "")).slice(0, 500)
   };
 
   const host = env.SQUARE_ENV === "sandbox" ? "https://connect.squareupsandbox.com" : "https://connect.squareup.com";
