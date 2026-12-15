@@ -45,6 +45,9 @@ function uuid() {
 
 async function createCheckout(body, env, origin) {
   if (!env.SQUARE_ACCESS_TOKEN || !env.SQUARE_LOCATION_ID) return { status: 500, json: { error: "Payments are not set up yet." } };
+  // Testing lock: while ORDER_PASSWORD is set in Vercel, checkout needs the code. Delete it to go live.
+  if (env.ORDER_PASSWORD && String((body && body.pw) || "").trim() !== String(env.ORDER_PASSWORD).trim())
+    return { status: 401, json: { locked: true, error: (body && body.pw) ? "Wrong code." : "Online ordering is being tested. Enter the staff code, or call (804) 299-6605 to order." } };
   const items = Array.isArray(body && body.items) ? body.items.slice(0, 50) : [];
   const line_items = [];
   for (const it of items) {
