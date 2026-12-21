@@ -17,10 +17,14 @@ const DAYS_AHEAD = 7;         // how far ahead people can schedule
 // Special days replace the normal hours for that date.
 // "pickups" = first and last pickup time (inclusive) for each window. They can be booked up to 30 days ahead.
 const SPECIAL_DAYS = {
+  "2026-12-30": { label: "", pickups: [["11:00", "13:15"], ["16:00", "18:15"]] },
   "2026-12-31": { label: "New Year's Eve", pickups: [["11:00", "13:15"], ["16:00", "20:00"]] },
   "2027-01-01": { label: "New Year's Day", pickups: [["11:00", "14:15"]] }
 };
 const SPECIAL_AHEAD = 30;
+// Built-in closed days (no pickups). Holiday break: closed Dec 21-29, back Wed Dec 30.
+const CLOSED_BUILTIN = ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29"];
+function closedList(env) { return CLOSED_BUILTIN.concat(String(env.CLOSED_DATES || "").split(",").map(x => x.trim()).filter(Boolean)); }
 const mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
 
 // Pickup windows for a date as [[firstMinute, lastMinute], ...]
@@ -51,7 +55,7 @@ function slotLabel(iso) {
   };
 }
 function allSlots(env, now) {
-  const closed = String(env.CLOSED_DATES || "").split(",").map(s => s.trim()).filter(Boolean);
+  const closed = closedList(env);
   const out = [], seen = new Set();
   for (let i = 0; i <= SPECIAL_AHEAD; i++) {
     const p = nyParts(new Date(now + i * 86400000));
@@ -117,7 +121,7 @@ function asapTime(env, now) {
   if (String(env.FORCE_OPEN || "") === "1") return at;
   const pn = nyParts(new Date(now)), pa = nyParts(new Date(at));
   const key = pn.year + "-" + pn.month + "-" + pn.day;
-  if (String(env.CLOSED_DATES || "").split(",").map(x => x.trim()).includes(key)) return null;
+  if (closedList(env).includes(key)) return null;
   if (key !== pa.year + "-" + pa.month + "-" + pa.day) return null;
   const dow = new Date(Date.UTC(+pn.year, +pn.month - 1, +pn.day)).getUTCDay();
   const nm = +pn.hour * 60 + +pn.minute, am = +pa.hour * 60 + +pa.minute;
@@ -133,7 +137,7 @@ async function getSlots(env, perSlot) {
   const now = Date.now();
   const counts = await slotCounts(env, now);
   const slots = allSlots(env, now)
-    .map(t => { const k = dayKey(t), sp = SPECIAL_DAYS[k]; return Object.assign({ t, date: k, left: perSlot - (counts[t] || 0), special: sp ? sp.label : undefined }, slotLabel(t)); })
+    .map(t => { const k = dayKey(t), sp = SPECIAL_DAYS[k]; return Object.assign({ t, date: k, left: perSlot - (counts[t] || 0), special: sp && sp.label ? sp.label : undefined }, slotLabel(t)); })
     .filter(s => s.left > 0);
   const at = asapTime(env, now);
   const asap = at && (counts[bucket(at)] || 0) < perSlot ? { t: "asap", at: new Date(at).toISOString(), date: dayKey(new Date(at).toISOString()), time: "ASAP (ready ~" + slotLabel(new Date(at).toISOString()).time + ")" } : null;

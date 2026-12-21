@@ -410,6 +410,7 @@
     @media (max-width:700px){.order-card .truck-btns{width:100%}.order-card .truck-btns .btn{flex:1;justify-content:center}}
 
     /* ── New Year's Eve ── */
+    .nye-break{margin-top:10px;font-size:15px;font-weight:600;color:#E9C46A}
     .hero-nye{display:inline-flex;align-items:center;gap:10px;background:rgba(233,196,106,.14);border:1px solid rgba(233,196,106,.5);color:#FAF4E8;border-radius:999px;padding:7px 16px 7px 7px;font-size:14.5px;font-weight:600;margin-bottom:22px;transition:background .2s}
     .hero-nye:hover{background:rgba(233,196,106,.25)}
     .hero-nye[hidden]{display:none}
@@ -666,6 +667,7 @@
         <span class="nye-eyebrow">Thursday, December 31 &middot; Montpelier</span>
         <h2>New Year&rsquo;s Eve <em>Dinner Specials</em></h2>
         <p class="nye-lede">Five dinners to close out the year. Pre-order online now and pick up between 4 and 8 PM at our Montpelier truck.</p>
+        <p class="nye-break" data-until="2026-12-30">The truck is closed Dec 21&ndash;29 for the holidays, but online pre-orders are open now.</p>
       </div>
       <div class="nye-count" id="nyeCount" hidden><b id="nyeDays">10</b><span id="nyeDaysLbl">days left to pre-order</span></div>
     </div>
@@ -690,6 +692,7 @@
       <h2 class="title">Now open in <em>Montpelier.</em></h2>
       <p>Our food truck at 16580 Mountain Road, Montpelier, VA &middot; <a href="tel:8042996605" style="color:var(--wine);font-weight:600">(804) 299-6605</a></p>
       <p class="hrs"><strong>Wed&ndash;Sat</strong> &middot; 11 AM&ndash;2 PM &amp; 4&ndash;7 PM</p>
+      <p class="hrs hrs-holiday" data-until="2026-12-30"><strong>Holiday break:</strong> closed Dec 21&ndash;29. Back Wed, Dec 30. Pre-orders are open now.</p>
       <p class="hrs hrs-holiday" data-nye-hours><strong>Dec 31:</strong> 11&ndash;2 &amp; 4&ndash;8:15 PM (last orders 8 PM) &middot; <strong>Jan 1:</strong> 11 AM&ndash;3 PM</p>
     </div>
 <aside class="order-card rv" aria-label="Order online">
@@ -1107,6 +1110,7 @@
       document.querySelectorAll('[data-nye]').forEach(function(el){el.hidden=!on});
       document.getElementById('announceNye').hidden=!on;document.getElementById('announceReg').hidden=on;
       document.querySelectorAll('[data-nye-hours]').forEach(function(el){el.hidden=Date.now()>HOLIDAY_END});
+      document.querySelectorAll('[data-until]').forEach(function(el){el.hidden=nyDate(Date.now())>=el.dataset.until});
       if(!on)return;
       nyeGrid.innerHTML=cat.items.map(function(it){
         return '<article class="nye-card'+(it.soldOut?' out':'')+'" data-id="'+esc(it.id)+'"><div class="ph"'+(it.img?' style="background-image:url(\''+esc(it.img)+'\')"':'')+'><span class="pr">'+money(it.price)+'</span></div>'+
