@@ -14,6 +14,24 @@ const LEAD_MIN = 15;          // earliest pickup is 15 minutes from now
 const DAYS_AHEAD = 7;         // how far ahead people can schedule
 // Closed days: set CLOSED_DATES in Vercel, e.g. 2026-12-24,2026-12-25
 
+// Special days replace the normal hours for that date.
+// "pickups" = first and last pickup time (inclusive) for each window. They can be booked up to 30 days ahead.
+const SPECIAL_DAYS = {
+  "2026-12-31": { label: "New Year's Eve", pickups: [["11:00", "13:15"], ["16:00", "20:00"]] },
+  "2027-01-01": { label: "New Year's Day", pickups: [["11:00", "14:15"]] }
+};
+const SPECIAL_AHEAD = 30;
+const mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
+
+// Pickup windows for a date as [[firstMinute, lastMinute], ...]
+function pickupWindows(key, dow) {
+  if (SPECIAL_DAYS[key]) return SPECIAL_DAYS[key].pickups.map(([a, b]) => [mins(a), mins(b)]);
+  return (HOURS[dow] || []).map(([o, c]) => {
+    const om = mins(o), cm = mins(c);
+    return [om, om + Math.floor((cm - STOP_BEFORE_CLOSE - 1 - om) / SLOT_MIN) * SLOT_MIN];
+  });
+}
+
 function nyParts(d) {
   const o = {};
   for (const p of new Intl.DateTimeFormat("en-US", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(d)) o[p.type] = p.value;
@@ -35,15 +53,15 @@ function slotLabel(iso) {
 function allSlots(env, now) {
   const closed = String(env.CLOSED_DATES || "").split(",").map(s => s.trim()).filter(Boolean);
   const out = [], seen = new Set();
-  for (let i = 0; i <= DAYS_AHEAD; i++) {
+  for (let i = 0; i <= SPECIAL_AHEAD; i++) {
     const p = nyParts(new Date(now + i * 86400000));
     const key = p.year + "-" + p.month + "-" + p.day;
     if (seen.has(key)) continue; seen.add(key);
     if (closed.includes(key)) continue;
+    if (i > DAYS_AHEAD && !SPECIAL_DAYS[key]) continue;
     const dow = new Date(Date.UTC(+p.year, +p.month - 1, +p.day)).getUTCDay();
-    for (const [o, c] of HOURS[dow] || []) {
-      const om = +o.slice(0, 2) * 60 + +o.slice(3), cm = +c.slice(0, 2) * 60 + +c.slice(3);
-      for (let t = om; t < cm - STOP_BEFORE_CLOSE; t += SLOT_MIN) {
+    for (const [first, last] of pickupWindows(key, dow)) {
+      for (let t = first; t <= last; t += SLOT_MIN) {
         const at = nyToUtc(+p.year, +p.month, +p.day, Math.floor(t / 60), t % 60);
         if (at.getTime() < now + LEAD_MIN * 60000) continue;
         out.push(at.toISOString());
@@ -103,21 +121,22 @@ function asapTime(env, now) {
   if (key !== pa.year + "-" + pa.month + "-" + pa.day) return null;
   const dow = new Date(Date.UTC(+pn.year, +pn.month - 1, +pn.day)).getUTCDay();
   const nm = +pn.hour * 60 + +pn.minute, am = +pa.hour * 60 + +pa.minute;
-  for (const [o, c] of HOURS[dow] || []) {
-    const om = +o.slice(0, 2) * 60 + +o.slice(3), cm = +c.slice(0, 2) * 60 + +c.slice(3);
-    if (nm >= om && am < cm - STOP_BEFORE_CLOSE) return at;
-  }
+  for (const [first, last] of pickupWindows(key, dow)) if (nm >= first && am < last + SLOT_MIN) return at;
   return null;
 }
 
-async function getSlots(env) {
+function dayKey(iso) { const p = nyParts(new Date(iso)); return p.year + "-" + p.month + "-" + p.day; }
+function minuteOf(iso) { const p = nyParts(new Date(iso)); return (+p.hour % 24) * 60 + +p.minute; }
+
+async function getSlots(env, perSlot) {
+  perSlot = perSlot || PER_SLOT;
   const now = Date.now();
   const counts = await slotCounts(env, now);
   const slots = allSlots(env, now)
-    .map(t => Object.assign({ t, left: PER_SLOT - (counts[t] || 0) }, slotLabel(t)))
+    .map(t => { const k = dayKey(t), sp = SPECIAL_DAYS[k]; return Object.assign({ t, date: k, left: perSlot - (counts[t] || 0), special: sp ? sp.label : undefined }, slotLabel(t)); })
     .filter(s => s.left > 0);
   const at = asapTime(env, now);
-  const asap = at && (counts[bucket(at)] || 0) < PER_SLOT ? { t: "asap", time: "ASAP (ready ~" + slotLabel(new Date(at).toISOString()).time + ")" } : null;
+  const asap = at && (counts[bucket(at)] || 0) < perSlot ? { t: "asap", at: new Date(at).toISOString(), date: dayKey(new Date(at).toISOString()), time: "ASAP (ready ~" + slotLabel(new Date(at).toISOString()).time + ")" } : null;
   return { asap, slots };
 }
 
@@ -127,4 +146,4 @@ function isLunch(iso, settings) {
   const a = settings.lunchStart.split(":"), b = settings.lunchEnd.split(":");
   return m >= +a[0] * 60 + +a[1] && m < +b[0] * 60 + +b[1];
 }
-module.exports = { HOURS, PER_SLOT, allSlots, slotCounts, slotLabel, asapTime, bucket, getSlots, squareHost, isLunch, nyParts };
+module.exports = { HOURS, SPECIAL_DAYS, PER_SLOT, dayKey, minuteOf, allSlots, slotCounts, slotLabel, asapTime, bucket, getSlots, squareHost, isLunch, nyParts };

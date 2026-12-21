@@ -9,6 +9,8 @@ function uuid() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
 }
 const cents = d => Math.round(d * 100);
+const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3);
+const niceDate = d => { const [y, m, dd] = d.split("-").map(Number); return new Date(Date.UTC(y, m - 1, dd, 12)).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" }); };
 const t12 = t => { const [h, m] = t.split(":").map(Number); return ((h % 12) || 12) + (m ? ":" + String(m).padStart(2, "0") : "") + (h < 12 ? " AM" : " PM"); };
 
 async function createCheckout(body, env, origin) {
@@ -20,7 +22,7 @@ async function createCheckout(body, env, origin) {
 
   const menu = await M.getMenu(env), idx = M.itemIndex(menu), st = menu.settings;
   const items = Array.isArray(body.items) ? body.items.slice(0, 60) : [];
-  const line_items = [], lunchOnly = [];
+  const line_items = [], lunchOnly = [], dated = [];
   const parentQty = {}, friesQty = {};
   for (const it of items) {
     const qty = Math.floor(Number(it.q));
@@ -36,6 +38,7 @@ async function createCheckout(body, env, origin) {
       li.variation_name = f;
     }
     if (m.lunchOnly) lunchOnly.push(m.name);
+    if (m.onlyDate || m.onlyFrom) dated.push(m);
     parentQty[m.id] = (parentQty[m.id] || 0) + qty;
     line_items.push(li);
   }
@@ -64,8 +67,14 @@ async function createCheckout(body, env, origin) {
   }
   if (lunchOnly.length && !H.isLunch(pickupAt, st))
     return { status: 409, json: { error: lunchOnly.join(", ") + (lunchOnly.length > 1 ? " are" : " is") + " lunch only. Pick a pickup time between " + t12(st.lunchStart) + " and " + t12(st.lunchEnd) + ", or remove it." } };
+  for (const m of dated) {
+    const d = H.dayKey(pickupAt), t = H.minuteOf(pickupAt);
+    const okDate = !m.onlyDate || m.onlyDate === d;
+    const okTime = !m.onlyFrom || (t >= toMin(m.onlyFrom) && t <= toMin(m.onlyTo));
+    if (!okDate || !okTime) return { status: 409, json: { error: m.name + " is only available for pickup " + (m.onlyDate ? niceDate(m.onlyDate) + " " : "") + (m.onlyFrom ? t12(m.onlyFrom) + "–" + t12(m.onlyTo) : "") + ". Pick that pickup time, or remove it." } };
+  }
   const counts = await H.slotCounts(env, now);
-  if ((counts[H.bucket(new Date(pickupAt).getTime())] || 0) >= H.PER_SLOT) return { status: 409, json: { error: "That pickup time just filled up. Pick another one.", reslot: true } };
+  if ((counts[H.bucket(new Date(pickupAt).getTime())] || 0) >= st.perSlot) return { status: 409, json: { error: "That pickup time just filled up. Pick another one.", reslot: true } };
 
   const info = ["PICKUP " + when, notes ? "NOTE: " + notes : "", event ? "WANTS TO BOOK AN EVENT" : ""].filter(Boolean).join(" | ");
   line_items[0].note = info.slice(0, 500);

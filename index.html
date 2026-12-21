@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Strawberry Street Events | Event Food & Now Open in Montpelier, VA</title>
+  <title>Strawberry Street Events | New Year's Eve Dinner Specials &amp; Event Food, Montpelier VA</title>
   <meta name="description" content="Full-service event food and beverage for festivals, corporate and private events across Virginia. Now open in Montpelier at 16580 Mountain Road. Burgers, chicken tenders, loaded fries, wraps, milkshakes and Wild Bill's Olde Fashioned Soda." />
-  <meta property="og:title" content="Strawberry Street Events — Now Open in Montpelier" />
-  <meta property="og:description" content="Burgers, Nashville hot tenders, loaded fries and Wild Bill's soda. 16580 Mountain Road, Montpelier, VA." />
-  <meta property="og:image" content="large-hero/poquoson-hero.jpeg" />
+  <meta property="og:title" content="New Year's Eve Dinner Specials at Strawberry Street" />
+  <meta property="og:description" content="Seafood platters, crab cakes, fried shrimp, oysters and baby back ribs. Thursday, Dec 31 in Montpelier. Pre-order online now." />
+  <meta property="og:image" content="https://strawberrystreetevents.com/img/nye/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://strawberrystreetevents.com/#nye" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#7E1F2E" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="apple-touch-icon" href="/icons/site-180.png" />
@@ -48,6 +53,7 @@
 
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    [hidden]{display:none!important}
     html{scroll-behavior:smooth;scroll-padding-top:96px}
     :root{
       --wine:#7E1F2E; --wine-deep:#5E1521; --wine-bright:#A62B3E;
@@ -403,6 +409,60 @@
     .order-card .truck-btns{display:flex;gap:8px}
     @media (max-width:700px){.order-card .truck-btns{width:100%}.order-card .truck-btns .btn{flex:1;justify-content:center}}
 
+    /* ── New Year's Eve ── */
+    .hero-nye{display:inline-flex;align-items:center;gap:10px;background:rgba(233,196,106,.14);border:1px solid rgba(233,196,106,.5);color:#FAF4E8;border-radius:999px;padding:7px 16px 7px 7px;font-size:14.5px;font-weight:600;margin-bottom:22px;transition:background .2s}
+    .hero-nye:hover{background:rgba(233,196,106,.25)}
+    .hero-nye[hidden]{display:none}
+    .hero-nye b{background:#E9C46A;color:#1D1714;border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+    .hero .eyebrow{display:flex}
+    .nye{position:relative;background:#140809;color:#FAF4E8;padding:clamp(64px,8vw,104px) 0;overflow:hidden;scroll-margin-top:70px}
+    .nye[hidden]{display:none}
+    .nye-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 85% 0%,rgba(176,16,32,.55),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(201,154,59,.18),transparent 50%)}
+    .nye .wrap{position:relative}
+    .nye-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:40px}
+    .nye-eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E9C46A;border:1px solid rgba(233,196,106,.45);border-radius:999px;padding:6px 14px}
+    .nye h2{font-family:var(--serif);font-weight:800;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.03em;margin:18px 0 14px}
+    .nye h2 em{display:block;font-style:italic;font-weight:500;color:#F2B9C2}
+    .nye-lede{font-size:18px;color:rgba(250,244,232,.78);max-width:560px}
+    .nye-count{background:#B01020;border-radius:18px;padding:18px 24px;text-align:center;box-shadow:0 18px 50px rgba(176,16,32,.45)}
+    .nye-count b{display:block;font-family:var(--serif);font-weight:800;font-size:52px;line-height:1}
+    .nye-count span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+    .nye-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+    @media (max-width:1180px){.nye-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (max-width:760px){.nye-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:520px){.nye-grid{grid-template-columns:minmax(0,1fr)}}
+    .nye-card{background:#FAF4E8;color:var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:transform .3s var(--ease)}
+    .nye-card:hover{transform:translateY(-4px)}
+    .nye-card.out{opacity:.6}
+    .nye-card .ph{aspect-ratio:4/3;background:#2a1517 center/cover no-repeat;position:relative}
+    .nye-card .ph .pr{position:absolute;right:10px;bottom:10px;background:#B01020;color:#fff;font-family:var(--serif);font-weight:700;font-size:20px;padding:4px 12px;border-radius:999px}
+    .nye-card .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .nye-card h3{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.15;color:#8E0E1C}
+    .nye-card p{font-size:14px;color:var(--ink-2);flex:1}
+    .nye-card .row{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:4px}
+    .nye-card .row small{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+    .nye-add{border:none;background:#B01020;color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:10px 16px;min-height:46px;width:100%}
+    .nye-add:hover{background:#8E0E1C}
+    .nye-card .ctl{margin-left:0;display:none}
+    .nye-card.in .ctl{display:flex;justify-content:space-between;width:100%;padding:4px 8px;min-height:46px}
+    .nye-card.in .nye-add{display:none}
+    .nye-card .ctl .add{border-color:#B01020;color:#B01020}
+    .nye-card .ctl.has{background:#B01020}
+    .nye-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+    .nye-info div{border:1px solid rgba(250,244,232,.16);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.04)}
+    .nye-info b{display:block;color:#E9C46A;font-size:15.5px;margin-bottom:4px}
+    .nye-info span{font-size:14.5px;color:rgba(250,244,232,.75)}
+    .nye-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+    .nye-cta span{color:rgba(250,244,232,.7);font-size:15px}
+    .nye-cta a{color:#fff;font-weight:600}
+    .btn-gold{background:#E9C46A;color:#1D1714;border:none;font-size:16px;padding:16px 30px}
+    .btn-gold:hover{background:#f3d688;transform:translateY(-2px)}
+    .nav .nav-nye{color:#B01020!important;font-weight:700}
+    .mnav .nav-nye{color:#B01020;font-weight:700}
+    .hrs-holiday{color:#B01020!important;font-size:15px!important}
+    .tag-date{color:#8E0E1C!important;background:#FBE2E5!important}
+    @media (max-width:860px){.nye-info{grid-template-columns:minmax(0,1fr)}.nye-count{padding:14px 18px}.nye-count b{font-size:40px}}
+
     /* ── Ordering ── */
     .ctl{display:inline-flex;align-items:center;margin-left:12px;border-radius:999px;flex-shrink:0;align-self:center;transition:background .2s}
     .ctl .minus,.ctl .cnt{display:none}
@@ -542,7 +602,8 @@
 <body>
 
 <div class="announce">
-  <a href="#menu" data-order><span class="pulse" aria-hidden="true"></span><span><strong>Online ordering</strong> for pickup at our Montpelier truck</span><u>Order now &rarr;</u></a>
+  <a href="#nye" id="announceNye"><span class="pulse" aria-hidden="true"></span><span><strong>New Year's Eve dinner specials</strong><span class="hide-sm"> &middot; Thu, Dec 31 in Montpelier</span></span><u>Pre-order now &rarr;</u></a>
+  <a href="#menu" data-order id="announceReg" hidden><span class="pulse" aria-hidden="true"></span><span><strong>Online ordering</strong> for pickup at our Montpelier truck</span><u>Order now &rarr;</u></a>
 </div>
 
 <header class="hdr" id="hdr">
@@ -552,6 +613,7 @@
       <span class="brand-name">Strawberry Street<small>Events &amp; Concessions</small></span>
     </a>
     <nav class="nav" aria-label="Main">
+      <a href="#nye" class="nav-nye" data-nye>NYE Specials</a>
       <a href="#services">Services</a>
       <a href="#events">Our Work</a>
       <a href="#why-us">Why Us</a>
@@ -563,6 +625,7 @@
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile">
+    <a href="#nye" class="nav-nye" data-nye>New Year's Eve Specials</a>
     <a href="#services">Services</a>
     <a href="#events">Our Work</a>
     <a href="#why-us">Why Us</a>
@@ -577,6 +640,7 @@
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div>
+      <a href="#nye" class="hero-nye rv" data-nye><b>New</b> New Year&rsquo;s Eve dinner specials &middot; Pre-order now &rarr;</a>
       <span class="eyebrow rv">Event Food &amp; Beverage &middot; Virginia</span>
       <h1 class="rv d1">Big events deserve <em>big flavor.</em></h1>
       <p class="lede rv d2">Full-service food and beverage for festivals, fairs, corporate days and private events. Ten years of feeding Virginia's biggest crowds.</p>
@@ -593,6 +657,31 @@
       </div>
 </section>
 
+<!-- NEW YEAR'S EVE -->
+<section class="nye" id="nye" data-nye>
+  <div class="nye-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="nye-head">
+      <div>
+        <span class="nye-eyebrow">Thursday, December 31 &middot; Montpelier</span>
+        <h2>New Year&rsquo;s Eve <em>Dinner Specials</em></h2>
+        <p class="nye-lede">Five dinners to close out the year. Pre-order online now and pick up between 4 and 8 PM at our Montpelier truck.</p>
+      </div>
+      <div class="nye-count" id="nyeCount" hidden><b id="nyeDays">10</b><span id="nyeDaysLbl">days left to pre-order</span></div>
+    </div>
+    <div class="nye-grid" id="nyeGrid"></div>
+    <div class="nye-info">
+      <div><b>Pickup Dec 31, 4&ndash;8 PM</b><span>16580 Mountain Road, Montpelier. Pick your time at checkout and pay online.</span></div>
+      <div><b>Extended New Year&rsquo;s Eve hours</b><span>Open until 8:15 PM. Last orders at 8:00 PM. Limited regular drive-in menu also available.</span></div>
+      <div><b>New Year&rsquo;s Day &middot; 11 AM&ndash;3 PM</b><span>Hangover Burgers &amp; Fries! Order ahead for pickup.</span></div>
+    </div>
+    <div class="nye-cta">
+      <button type="button" class="btn btn-gold" id="nyeGo">Pre-order New Year&rsquo;s Eve Dinner</button>
+      <span>Questions or big orders? Call <a href="tel:8042996605">(804) 299-6605</a></span>
+    </div>
+  </div>
+</section>
+
 <!-- MONTPELIER TRUCK -->
 <section class="truck" id="montpelier">
   <div class="wrap">
@@ -601,6 +690,7 @@
       <h2 class="title">Now open in <em>Montpelier.</em></h2>
       <p>Our food truck at 16580 Mountain Road, Montpelier, VA &middot; <a href="tel:8042996605" style="color:var(--wine);font-weight:600">(804) 299-6605</a></p>
       <p class="hrs"><strong>Wed&ndash;Sat</strong> &middot; 11 AM&ndash;2 PM &amp; 4&ndash;7 PM</p>
+      <p class="hrs hrs-holiday" data-nye-hours><strong>Dec 31:</strong> 11&ndash;2 &amp; 4&ndash;8:15 PM (last orders 8 PM) &middot; <strong>Jan 1:</strong> 11 AM&ndash;3 PM</p>
     </div>
 <aside class="order-card rv" aria-label="Order online">
       <div class="truck-id">
@@ -613,13 +703,13 @@
     </aside>
 
     <details class="tx menu" id="menu">
-      <summary><span>Full menu &middot; <span id="menuCount">33 items</span></span><i aria-hidden="true"></i></summary>
+      <summary><span>Full menu &middot; <span id="menuCount">38 items</span></span><i aria-hidden="true"></i></summary>
       <div class="tx-body">
     <div class="pickup-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Online orders are for pickup at our Montpelier truck only</strong>, 16580 Mountain Road, Montpelier, VA. We can&rsquo;t fill online orders at festivals or other events.</span></div>
     <p class="tx-lede">Tap <strong>+</strong> to build your order and pay online for faster service at pickup.</p>
     <div class="chips" id="menuChips" role="group" aria-label="Filter menu"></div>
     <div class="menu-grid" id="menuGrid"></div>
-    <script type="application/json" id="menuData">{"settings": {"feeRate": 0, "friesPrice": 2.99, "lunchStart": "11:00", "lunchEnd": "14:00", "tips": true}, "categories": [{"id": "burgers", "name": "Burgers & Hot Dogs", "note": "", "items": [{"id": "classic-burger", "name": "Classic Burger", "price": 7.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion & pickles.", "star": true}, {"id": "classic-cheeseburger", "name": "Classic ¼ lb Cheeseburger", "price": 8.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion, pickles & American cheese.", "star": true}, {"id": "classic-bacon-cheeseburger", "name": "Classic Bacon Cheeseburger", "price": 9.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion, pickles, bacon & American cheese.", "star": true}, {"id": "double-bacon-cheeseburger", "name": "Double Bacon Cheeseburger", "price": 12.99, "desc": "Two ¼ lb patties with American cheese, crispy bacon, lettuce, tomato, onions & pickles on a brioche bun.", "star": true}, {"id": "bologna-burger", "name": "¼ lb Bologna Burger", "price": 7.99, "desc": "With LTOP on a brioche roll."}, {"id": "oyster-burger", "name": "Oyster Burger", "price": 12.99, "desc": "Flash-fried oysters on a brioche roll topped with slaw."}, {"id": "shrimp-burger", "name": "Shrimp Burger", "price": 12.99, "desc": "Flash-fried shrimp on a brioche roll topped with slaw."}, {"id": "jumbo-hot-dog", "name": "Jumbo Hot Dog", "price": 5.99, "desc": "¼ lb+ all-beef hot dog."}, {"id": "coney-island-hot-dog", "name": "Coney Island Hot Dog", "price": 7.99, "desc": "¼ lb+ all-beef hot dog topped with chili, cheese & diced onion."}, {"id": "foot-long-corn-dog", "name": "Foot-Long Corn Dog", "price": 8.99, "desc": ""}]}, {"id": "wraps", "name": "Wraps", "note": "", "items": [{"id": "steak-cheese-wrap", "name": "Steak & Cheese Wrap", "price": 11.99, "desc": "Sautéed steak with grilled onions, shredded cheddar, lettuce, tomato, and spicy chipotle mayo.", "fries": true}, {"id": "spicy-chicken-tender-wrap", "name": "Spicy Chicken Tender Wrap", "price": 11.99, "desc": "Chopped crispy tenders with lettuce, tomato, cheddar, and spicy chipotle mayo in a flour tortilla.", "fries": true, "hot": true}, {"id": "bang-bang-shrimp-wrap", "name": "Bang Bang Shrimp Wrap", "price": 12.99, "desc": "Flash-fried shrimp, shredded lettuce, tomato, and spicy bang bang sauce in a flour tortilla.", "fries": true}]}, {"id": "sandwiches", "name": "Sandwiches", "note": "", "items": [{"id": "nashville-hot-sandwich", "name": "Nashville Hot Chicken Tender Sandwich", "price": 12.99, "desc": "Tenders on a brioche roll with Nashville hot sauce, slaw & pickles.", "fries": true, "hot": true}, {"id": "kickin-bourbon-sandwich", "name": "Kickin' Bourbon Chicken Tender Sandwich", "price": 12.99, "desc": "Chicken tenders with slaw & pickles on a brioche roll.", "fries": true}, {"id": "crab-cake-sandwich", "name": "Crab Cake Sandwich", "price": 15.99, "desc": "Grilled Maryland crab cake on a brioche roll with lettuce, tomato, and chipotle mayo.", "fries": true}]}, {"id": "tenders", "name": "Chicken Tenders & Fries", "note": "All tenders & fries orders include three crispy fried chicken tenders, french fries, a potato roll & pickles.", "items": [{"id": "tenders-fries", "name": "Chicken Tenders & Fries", "price": 11.99, "desc": ""}, {"id": "nashville-hot-tenders", "name": "Nashville Hot Chicken Tenders & Fries", "price": 13.99, "desc": "", "hot": true}, {"id": "kickin-bourbon-tenders", "name": "Kickin' Bourbon Tenders & Fries", "price": 13.99, "desc": ""}, {"id": "buffalo-tenders", "name": "Buffalo Chicken Tenders & Fries", "price": 13.99, "desc": "", "hot": true}, {"id": "mango-habanero-tenders", "name": "Mango Habanero Chicken Tenders & Fries", "price": 13.99, "desc": "", "hot": true}]}, {"id": "family", "name": "Family Tray", "note": "", "items": [{"id": "family-tender-tray", "name": "Family Tender Tray", "price": 39.99, "desc": "12 crispy chicken tenders, a family portion of fries, four potato rolls, pickles & dipping sauces. Serves 4."}]}, {"id": "loaded-fries", "name": "Loaded Fries", "note": "", "items": [{"id": "loaded-steak-fries", "name": "Loaded Steak Fries", "price": 15.99, "desc": "Fries topped with steak, onions, and cheddar cheese sauce."}, {"id": "loaded-chicken-fries", "name": "Loaded Chicken Fries", "price": 15.99, "desc": "Fries topped with chopped chicken tenders, cheddar cheese sauce and spicy chipotle mayo."}, {"id": "buffalo-chicken-fries", "name": "Buffalo Chicken Fries", "price": 15.99, "desc": "Chopped tenders over crispy fries with buffalo sauce & ranch.", "hot": true}, {"id": "kickin-bourbon-fries", "name": "Kickin' Bourbon Fries", "price": 15.99, "desc": "Fries topped with chopped chicken tenders and our Kickin' Bourbon sauce."}]}, {"id": "sides", "name": "Sides", "note": "", "items": [{"id": "french-fries", "name": "French Fries", "price": 4.99, "desc": "A generous serving of french fries."}, {"id": "cheese-fries", "name": "Cheese Fries", "price": 7.99, "desc": ""}]}, {"id": "drinks", "name": "Drinks & Milkshakes", "note": "", "items": [{"id": "wild-bills-soda", "name": "Wild Bill's Olde Fashioned Soda", "price": 3.99, "desc": ""}, {"id": "milkshake", "name": "16 oz Hand-Spun Milkshake", "price": 6.99, "desc": "", "flavors": ["Vanilla", "Strawberry", "Chocolate", "Cookies & Cream"]}, {"id": "ice-cream-float", "name": "22 oz Ice Cream Float", "price": 8.99, "desc": "Made with vanilla ice cream and Wild Bill's Olde Fashioned Soda.", "flavors": ["Pumpkin Spice", "Apple Pie", "Root Beer", "Strawberry Cream", "Orange Cream", "Black Cherry"]}, {"id": "canned-soda", "name": "Canned Soda", "price": 2.59, "desc": "Assorted canned sodas."}, {"id": "bottled-water", "name": "Bottled Water", "price": 2.59, "desc": ""}]}]}</script>
+    <script type="application/json" id="menuData">{"settings": {"feeRate": 0, "friesPrice": 2.99, "lunchStart": "11:00", "lunchEnd": "14:00", "tips": true, "perSlot": 3}, "categories": [{"id": "nye-2026", "name": "New Year's Eve Dinner Specials", "note": "Thursday, December 31 only. Ready for pickup 4–8 PM. Pre-order now.", "items": [{"id": "nye-seafood-platter", "name": "Deluxe Seafood Platter", "price": 25.99, "desc": "Cajun-fried flounder, one crab cake, four fried shrimp, four fried oysters, hush puppies, fries and house-made coleslaw.", "img": "img/nye/seafood-platter.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}, {"id": "nye-crab-cake-dinner", "name": "Crab Cake Dinner", "price": 21.99, "desc": "Two crab cakes served with hush puppies, fries and house-made coleslaw.", "img": "img/nye/crab-cakes.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}, {"id": "nye-shrimp-dinner", "name": "Fried Shrimp Dinner", "price": 18.99, "desc": "Six fried shrimp served with hush puppies, fries and house-made coleslaw.", "img": "img/nye/shrimp-dinner.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}, {"id": "nye-oyster-dinner", "name": "Fried Oyster Dinner", "price": 18.99, "desc": "Ten golden fried oysters served with hush puppies, fries and house-made coleslaw.", "img": "img/nye/oyster-dinner.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}, {"id": "nye-rib-dinner", "name": "Baby Back Rib Dinner", "price": 19.99, "desc": "Half rack of baby back ribs served with mac and cheese and collard greens.", "img": "img/nye/ribs-checker.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}]}, {"id": "burgers", "name": "Burgers & Hot Dogs", "note": "", "items": [{"id": "classic-burger", "name": "Classic Burger", "price": 7.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion & pickles.", "star": true}, {"id": "classic-cheeseburger", "name": "Classic ¼ lb Cheeseburger", "price": 8.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion, pickles & American cheese.", "star": true}, {"id": "classic-bacon-cheeseburger", "name": "Classic Bacon Cheeseburger", "price": 9.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion, pickles, bacon & American cheese.", "star": true}, {"id": "double-bacon-cheeseburger", "name": "Double Bacon Cheeseburger", "price": 12.99, "desc": "Two ¼ lb patties with American cheese, crispy bacon, lettuce, tomato, onions & pickles on a brioche bun.", "star": true}, {"id": "bologna-burger", "name": "¼ lb Bologna Burger", "price": 7.99, "desc": "With LTOP on a brioche roll."}, {"id": "oyster-burger", "name": "Oyster Burger", "price": 12.99, "desc": "Flash-fried oysters on a brioche roll topped with slaw."}, {"id": "shrimp-burger", "name": "Shrimp Burger", "price": 12.99, "desc": "Flash-fried shrimp on a brioche roll topped with slaw."}, {"id": "jumbo-hot-dog", "name": "Jumbo Hot Dog", "price": 5.99, "desc": "¼ lb+ all-beef hot dog."}, {"id": "coney-island-hot-dog", "name": "Coney Island Hot Dog", "price": 7.99, "desc": "¼ lb+ all-beef hot dog topped with chili, cheese & diced onion."}, {"id": "foot-long-corn-dog", "name": "Foot-Long Corn Dog", "price": 8.99, "desc": ""}]}, {"id": "wraps", "name": "Wraps", "note": "", "items": [{"id": "steak-cheese-wrap", "name": "Steak & Cheese Wrap", "price": 11.99, "desc": "Sautéed steak with grilled onions, shredded cheddar, lettuce, tomato, and spicy chipotle mayo.", "fries": true}, {"id": "spicy-chicken-tender-wrap", "name": "Spicy Chicken Tender Wrap", "price": 11.99, "desc": "Chopped crispy tenders with lettuce, tomato, cheddar, and spicy chipotle mayo in a flour tortilla.", "fries": true, "hot": true}, {"id": "bang-bang-shrimp-wrap", "name": "Bang Bang Shrimp Wrap", "price": 12.99, "desc": "Flash-fried shrimp, shredded lettuce, tomato, and spicy bang bang sauce in a flour tortilla.", "fries": true}]}, {"id": "sandwiches", "name": "Sandwiches", "note": "", "items": [{"id": "nashville-hot-sandwich", "name": "Nashville Hot Chicken Tender Sandwich", "price": 12.99, "desc": "Tenders on a brioche roll with Nashville hot sauce, slaw & pickles.", "fries": true, "hot": true}, {"id": "kickin-bourbon-sandwich", "name": "Kickin' Bourbon Chicken Tender Sandwich", "price": 12.99, "desc": "Chicken tenders with slaw & pickles on a brioche roll.", "fries": true}, {"id": "crab-cake-sandwich", "name": "Crab Cake Sandwich", "price": 15.99, "desc": "Grilled Maryland crab cake on a brioche roll with lettuce, tomato, and chipotle mayo.", "fries": true}]}, {"id": "tenders", "name": "Chicken Tenders & Fries", "note": "All tenders & fries orders include three crispy fried chicken tenders, french fries, a potato roll & pickles.", "items": [{"id": "tenders-fries", "name": "Chicken Tenders & Fries", "price": 11.99, "desc": ""}, {"id": "nashville-hot-tenders", "name": "Nashville Hot Chicken Tenders & Fries", "price": 13.99, "desc": "", "hot": true}, {"id": "kickin-bourbon-tenders", "name": "Kickin' Bourbon Tenders & Fries", "price": 13.99, "desc": ""}, {"id": "buffalo-tenders", "name": "Buffalo Chicken Tenders & Fries", "price": 13.99, "desc": "", "hot": true}, {"id": "mango-habanero-tenders", "name": "Mango Habanero Chicken Tenders & Fries", "price": 13.99, "desc": "", "hot": true}]}, {"id": "family", "name": "Family Tray", "note": "", "items": [{"id": "family-tender-tray", "name": "Family Tender Tray", "price": 39.99, "desc": "12 crispy chicken tenders, a family portion of fries, four potato rolls, pickles & dipping sauces. Serves 4."}]}, {"id": "loaded-fries", "name": "Loaded Fries", "note": "", "items": [{"id": "loaded-steak-fries", "name": "Loaded Steak Fries", "price": 15.99, "desc": "Fries topped with steak, onions, and cheddar cheese sauce."}, {"id": "loaded-chicken-fries", "name": "Loaded Chicken Fries", "price": 15.99, "desc": "Fries topped with chopped chicken tenders, cheddar cheese sauce and spicy chipotle mayo."}, {"id": "buffalo-chicken-fries", "name": "Buffalo Chicken Fries", "price": 15.99, "desc": "Chopped tenders over crispy fries with buffalo sauce & ranch.", "hot": true}, {"id": "kickin-bourbon-fries", "name": "Kickin' Bourbon Fries", "price": 15.99, "desc": "Fries topped with chopped chicken tenders and our Kickin' Bourbon sauce."}]}, {"id": "sides", "name": "Sides", "note": "", "items": [{"id": "french-fries", "name": "French Fries", "price": 4.99, "desc": "A generous serving of french fries."}, {"id": "cheese-fries", "name": "Cheese Fries", "price": 7.99, "desc": ""}]}, {"id": "drinks", "name": "Drinks & Milkshakes", "note": "", "items": [{"id": "wild-bills-soda", "name": "Wild Bill's Olde Fashioned Soda", "price": 3.99, "desc": ""}, {"id": "milkshake", "name": "16 oz Hand-Spun Milkshake", "price": 6.99, "desc": "", "flavors": ["Vanilla", "Strawberry", "Chocolate", "Cookies & Cream"]}, {"id": "ice-cream-float", "name": "22 oz Ice Cream Float", "price": 8.99, "desc": "Made with vanilla ice cream and Wild Bill's Olde Fashioned Soda.", "flavors": ["Pumpkin Spice", "Apple Pie", "Root Beer", "Strawberry Cream", "Orange Cream", "Black Cherry"]}, {"id": "canned-soda", "name": "Canned Soda", "price": 2.59, "desc": "Assorted canned sodas."}, {"id": "bottled-water", "name": "Bottled Water", "price": 2.59, "desc": ""}]}]}</script>
 
     <div class="menu-foot">
       <div class="note-card"><strong>No substitutions, please</strong>To keep orders moving in our small kitchen, we serve every item as listed. During busy times orders may take a little longer, but we do our very best to have yours ready on time.</div>
@@ -965,12 +1055,26 @@
     function tax(){return r2(sub()*TAX)}
     function total(){return r2(sub()+fee()+tax())}
     function friesPrice(){return +(MENU.settings&&MENU.settings.friesPrice)||0}
+    function nyParts(ms){var p={};new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms)).forEach(function(x){p[x.type]=x.value});return p}
+    function nyDate(ms){var p=nyParts(ms);return p.year+'-'+p.month+'-'+p.day}
+    function nyMin(ms){var p=nyParts(ms);return (+p.hour%24)*60+(+p.minute)}
+    function hm(t){var a=String(t).split(':');return +a[0]*60+(+a[1])}
+    function t12(t){var h=+t.split(':')[0],m=+t.split(':')[1];return ((h%12)||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' AM':' PM')}
+    function niceDate(d){var a=d.split('-');return new Date(Date.UTC(+a[0],+a[1]-1,+a[2],12)).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'})}
+    function expired(it){return it.onlyDate&&it.onlyDate<nyDate(Date.now())}
+    function whenTag(it){return (it.onlyDate?niceDate(it.onlyDate):'')+(it.onlyFrom?(it.onlyDate?', ':'')+t12(it.onlyFrom).replace(' PM','')+'\u2013'+t12(it.onlyTo):'')}
+    // Can this item be picked up at this time? (date / time window / lunch only)
+    function fits(it,ms){var st=MENU.settings||{},m=nyMin(ms);
+      if(it.onlyDate&&it.onlyDate!==nyDate(ms))return false;
+      if(it.onlyFrom&&(m<hm(it.onlyFrom)||m>hm(it.onlyTo)))return false;
+      if(it.lunchOnly&&(m<hm(st.lunchStart||'11:00')||m>=hm(st.lunchEnd||'14:00')))return false;
+      return true}
 
     // ---- Menu (loaded from the admin-edited copy, with the built-in menu as backup) ----
     var grid=document.getElementById('menuGrid'),chipsEl=document.getElementById('menuChips');
     function itemHTML(it){
       return '<div class="item'+(it.soldOut?' out':'')+'" data-id="'+esc(it.id)+'"><div class="item-top"><span class="item-name">'+esc(it.name)+
-        (it.star?' <sup>*</sup>':'')+(it.hot?' <span class="hot">Hot</span>':'')+(it.lunchOnly?' <span class="hot tag-lunch">Lunch only</span>':'')+(it.soldOut?' <span class="hot tag-out">Sold out</span>':'')+
+        (it.star?' <sup>*</sup>':'')+(it.hot?' <span class="hot">Hot</span>':'')+(it.lunchOnly?' <span class="hot tag-lunch">Lunch only</span>':'')+(it.onlyDate||it.onlyFrom?' <span class="hot tag-date">'+esc(whenTag(it))+'</span>':'')+(it.soldOut?' <span class="hot tag-out">Sold out</span>':'')+
         '</span><span class="dots"></span><span class="price">'+money(it.price)+'</span>'+
         (it.soldOut?'':'<div class="ctl"><button type="button" class="minus" aria-label="Remove one '+esc(it.name)+'">&minus;</button><span class="cnt" aria-live="polite">0</span><button type="button" class="add" aria-label="Add '+esc(it.name)+'">+</button></div>')+
         '</div>'+(it.desc?'<p>'+esc(it.desc)+'</p>':'')+
@@ -978,6 +1082,7 @@
         '<div class="fries-ask" hidden></div></div>';
     }
     function renderMenu(){
+      MENU.categories=MENU.categories.map(function(c){return Object.assign({},c,{items:c.items.filter(function(it){return !expired(it)})})}).filter(function(c){return c.items.length});
       IDX={};MENU.categories.forEach(function(c){c.items.forEach(function(it){IDX[it.id]=it})});
       cart=cart.filter(function(i){
         if(i.id==='_fries'){var p=IDX[i.of];if(!p||!p.fries||p.soldOut)return false;i.p=friesPrice();return true}
@@ -992,25 +1097,49 @@
         return '<div class="cat'+(filt!=='all'&&filt!==c.id?' hide':'')+'" data-c="'+esc(c.id)+'"><h3>'+esc(c.name)+'</h3>'+(c.note?'<p class="note">'+esc(c.note)+'</p>':'')+
           c.items.map(itemHTML).join('')+(hasFries?'<p class="note fries-note">Add fries to any sandwich or wrap +'+money(friesPrice())+'</p>':'')+'</div>';
       }).join('');
+      renderNye();
       render();
     }
+    // ---- New Year's Eve section (cards come from the "nye-2026" menu section, so the admin page controls them) ----
+    var nyeGrid=document.getElementById('nyeGrid'),NYE_END=Date.parse('2027-01-01T01:00:00Z'),HOLIDAY_END=Date.parse('2027-01-01T20:00:00Z');
+    function renderNye(){
+      var cat=MENU.categories.filter(function(c){return c.id==='nye-2026'})[0],on=!!cat&&Date.now()<NYE_END;
+      document.querySelectorAll('[data-nye]').forEach(function(el){el.hidden=!on});
+      document.getElementById('announceNye').hidden=!on;document.getElementById('announceReg').hidden=on;
+      document.querySelectorAll('[data-nye-hours]').forEach(function(el){el.hidden=Date.now()>HOLIDAY_END});
+      if(!on)return;
+      nyeGrid.innerHTML=cat.items.map(function(it){
+        return '<article class="nye-card'+(it.soldOut?' out':'')+'" data-id="'+esc(it.id)+'"><div class="ph"'+(it.img?' style="background-image:url(\''+esc(it.img)+'\')"':'')+'><span class="pr">'+money(it.price)+'</span></div>'+
+          '<div class="bd"><h3>'+esc(it.name)+'</h3><p>'+esc(it.desc||'')+'</p><div class="row"><small>'+(it.soldOut?'Sold out':esc(whenTag(it)))+'</small>'+
+          (it.soldOut?'':'<button type="button" class="nye-add add-first">Add to order</button><div class="ctl"><button type="button" class="minus" aria-label="Remove one '+esc(it.name)+'">&minus;</button><span class="cnt" aria-live="polite">0</span><button type="button" class="add" aria-label="Add '+esc(it.name)+'">+</button></div>')+
+          '</div></div></article>'}).join('');
+      var days=Math.round((Date.UTC(2026,11,31)-Date.parse(nyDate(Date.now())+'T00:00:00Z'))/86400000);
+      var c=document.getElementById('nyeCount');c.hidden=false;
+      document.getElementById('nyeDays').textContent=days>0?days:'Today';
+      document.getElementById('nyeDaysLbl').textContent=days>1?'days left to pre-order':days===1?'day left to pre-order':'last orders 8 PM';
+    }
+    document.getElementById('nyeGo').addEventListener('click',function(){
+      if(cart.some(function(i){return IDX[i.id]&&IDX[i.id].onlyDate})){openD();return}
+      nyeGrid.scrollIntoView({behavior:'smooth',block:'center'})});
+
     chipsEl.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;filt=c.dataset.f;
       chipsEl.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
       grid.querySelectorAll('.cat').forEach(function(k){k.classList.toggle('hide',filt!=='all'&&k.dataset.c!==filt)})});
 
     function pick(sp){var fl=sp.parentNode;fl.querySelectorAll('.pick').forEach(function(x){x.classList.remove('sel')});sp.classList.add('sel');fl.classList.remove('need')}
     grid.addEventListener('keydown',function(e){var sp=e.target.closest('.pick');if(sp&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(sp)}});
-    grid.addEventListener('click',function(e){
-      var t=e.target,item=t.closest('.item');if(!item)return;var id=item.dataset.id,m=IDX[id];
+    function itemClick(e){
+      var t=e.target,item=t.closest('[data-id]');if(!item)return;var id=item.dataset.id,m=IDX[id];
       if(t.closest('.pick')){pick(t.closest('.pick'));return}
-      if(t.closest('.add')){
+      if(t.closest('.add,.add-first')){
         var opt='',fl=item.querySelector('.flavors');
         if(fl){var sel=fl.querySelector('.sel');if(!sel){fl.classList.remove('need');void fl.offsetWidth;fl.classList.add('need');return}opt=sel.textContent.trim()}
         add(id,opt);if(m&&m.fries)askFries(item,id);return}
       if(t.closest('.minus')){removeOne(id);return}
       if(t.closest('[data-fy]')){addFries(id);var a=item.querySelector('.fries-ask');a.innerHTML='<span>Fries added &#10003;</span>';setTimeout(function(){a.hidden=true},1200);return}
       if(t.closest('[data-fn]')){item.querySelector('.fries-ask').hidden=true}
-    });
+    }
+    grid.addEventListener('click',itemClick);nyeGrid.addEventListener('click',itemClick);
     function askFries(item,id){
       if(qtyOf('_fries',id)>=qtyOf(id))return;
       var a=item.querySelector('.fries-ask');
@@ -1028,7 +1157,7 @@
       if(f)f.q++;else cart.push({k:k,id:'_fries',of:pid,n:'Add fries',o:'for '+m.name,p:friesPrice(),q:1});trimFries();save();render();bump()}
     function removeOne(id){for(var x=cart.length-1;x>=0;x--){if(cart[x].id===id){cart[x].q--;if(cart[x].q<1)cart.splice(x,1);break}}trimFries();save();render()}
     function syncControls(){
-      grid.querySelectorAll('.item').forEach(function(it){var c=it.querySelector('.ctl');if(!c)return;var q=qtyOf(it.dataset.id);c.classList.toggle('has',q>0);c.querySelector('.cnt').textContent=q;
+      document.querySelectorAll('#menuGrid [data-id],#nyeGrid [data-id]').forEach(function(it){var c=it.querySelector('.ctl');if(!c)return;var q=qtyOf(it.dataset.id);c.classList.toggle('has',q>0);it.classList.toggle('in',q>0);c.querySelector('.cnt').textContent=q;
         if(!q){var a=it.querySelector('.fries-ask');if(a)a.hidden=true}});
     }
 
@@ -1042,6 +1171,7 @@
       var fab=document.getElementById('cartFab');fab.classList.toggle('show',!drawer.classList.contains('on'));fab.classList.toggle('is-empty',!n);
       document.getElementById('fabLbl').textContent=n?'View order':'Order for Pickup';fab.setAttribute('aria-label',n?'View your order':'Order food online');
       document.querySelectorAll('[data-order-label]').forEach(function(l){l.textContent=n?'View Order ('+n+')':'Order Food'});
+      if(slotData&&drawer.classList.contains('on'))renderSlots();
       document.getElementById('cartSub').textContent=money(sub());
       document.getElementById('feeRow').hidden=!feeRate();
       document.getElementById('feeLbl').textContent='Online ordering fee ('+feeRate()+'%)';
@@ -1059,17 +1189,25 @@
       if(e.target.closest('[data-close]'))closeD()});
 
     var slotsAt=0;
+    var slotData=null;
+    function restricted(){return cart.map(function(i){return IDX[i.id]}).filter(function(m){return m&&(m.onlyDate||m.onlyFrom||m.lunchOnly)})}
+    function renderSlots(){
+      var sel=document.getElementById('oTime'),note=document.getElementById('slotNote'),keep=sel.value,j=slotData;if(!j)return;
+      var rs=restricted(),ok=function(ms){return rs.every(function(m){return fits(m,ms)})};
+      var sl=((j.slots)||[]).filter(function(x){return ok(Date.parse(x.t))}),asap=j.asap&&ok(Date.parse(j.asap.at||Date.now()+15*60000))?j.asap:null;
+      var special=rs.filter(function(m){return m.onlyDate||m.onlyFrom})[0];
+      if(!sl.length&&!asap){sel.innerHTML='<option value="">No pickup times available</option>';
+        note.innerHTML=special?esc(special.name)+' is for pickup '+esc(whenTag(special))+'. Those times are full or closed, so please call <a href="tel:8042996605">(804) 299-6605</a>.':rs.length?'Some items in your order can\'t be picked up at the same time. Remove one, or call <a href="tel:8042996605">(804) 299-6605</a>.':'Online ordering is full or closed right now. Call <a href="tel:8042996605">(804) 299-6605</a>. Open Wed&ndash;Sat, 11&ndash;2 &amp; 4&ndash;7.';return}
+      var groups={},order=[];sl.forEach(function(x){var g=x.day+(x.special?' \u00b7 '+x.special:'');if(!groups[g]){groups[g]=[];order.push(g)}groups[g].push(x)});
+      sel.innerHTML=(asap?'<option value="asap">'+esc(asap.time)+'</option>':'<option value="">Choose a pickup time</option>')+order.map(function(g){return '<optgroup label="'+esc(g)+'">'+groups[g].map(function(x){return '<option value="'+esc(x.t)+'">'+esc(x.day.replace(',','')+' \u00b7 '+x.time)+'</option>'}).join('')+'</optgroup>'}).join('');
+      if(keep&&sel.querySelector('option[value="'+keep+'"]'))sel.value=keep;
+      note.innerHTML=special?'<b>'+esc(special.name)+'</b> is for pickup '+esc(whenTag(special))+', so only those times are shown.':asap?'Order now for pickup in about 15 minutes, or schedule a later time.':'Open Wed&ndash;Sat, 11&ndash;2 &amp; 4&ndash;7. Schedule up to a week ahead.';
+    }
     function loadSlots(force){
-      var sel=document.getElementById('oTime');if(!force&&Date.now()-slotsAt<60000)return;
-      var keep=sel.value;slotsAt=Date.now();
-      fetch('/api/slots',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-        var sl=(j&&j.slots)||[],asap=j&&j.asap;
-        if(!sl.length&&!asap){sel.innerHTML='<option value="">No pickup times open right now</option>';document.getElementById('slotNote').innerHTML='Online ordering is full or closed right now. Call <a href="tel:8042996605">(804) 299-6605</a>. Open Wed&ndash;Sat, 11&ndash;2 &amp; 4&ndash;7.';return}
-        var groups={},order=[];sl.forEach(function(x){if(!groups[x.day]){groups[x.day]=[];order.push(x.day)}groups[x.day].push(x)});
-        sel.innerHTML=(asap?'<option value="asap">'+esc(asap.time)+'</option>':'<option value="">Choose a pickup time</option>')+order.map(function(dy){return '<optgroup label="'+esc(dy)+'">'+groups[dy].map(function(x){return '<option value="'+esc(x.t)+'">'+esc(x.day.replace(',','')+' · '+x.time)+'</option>'}).join('')+'</optgroup>'}).join('');
-        if(keep&&sel.querySelector('option[value="'+keep+'"]'))sel.value=keep;
-        document.getElementById('slotNote').innerHTML=asap?'Order now for pickup in about 15 minutes, or schedule a later time.':'Open Wed&ndash;Sat, 11&ndash;2 &amp; 4&ndash;7. Schedule up to a week ahead.';
-      }).catch(function(){slotsAt=0;sel.innerHTML='<option value="">Couldn\'t load pickup times</option>';document.getElementById('slotNote').innerHTML='Refresh to try again, or call <a href="tel:8042996605">(804) 299-6605</a>.'});
+      var sel=document.getElementById('oTime');if(!force&&Date.now()-slotsAt<60000){renderSlots();return}
+      slotsAt=Date.now();
+      fetch('/api/slots',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){slotData=j;renderSlots()})
+      .catch(function(){slotsAt=0;sel.innerHTML='<option value="">Couldn\'t load pickup times</option>';document.getElementById('slotNote').innerHTML='Refresh to try again, or call <a href="tel:8042996605">(804) 299-6605</a>.'});
     }
     function openD(){drawer.classList.add('on');bg.classList.add('on');drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';render();if(count())loadSlots()}
     function closeD(){drawer.classList.remove('on');bg.classList.remove('on');drawer.setAttribute('aria-hidden','true');document.body.style.overflow='';render()}
@@ -1087,9 +1225,9 @@
     function details(){
       var name=document.getElementById('oName').value.trim(),phone=document.getElementById('oPhone').value.trim(),slot=document.getElementById('oTime').value;
       if(!slot){err.textContent='Pick a pickup time.';err.classList.add('on');document.getElementById('oTime').focus();return null}
-      var lunch=cart.filter(function(i){return IDX[i.id]&&IDX[i.id].lunchOnly}).map(function(i){return i.n});
-      if(lunch.length){var mins=nyMinutes(slot==='asap'?Date.now()+15*60000:Date.parse(slot)),st=MENU.settings||{};
-        if(mins<hm(st.lunchStart||'11:00')||mins>=hm(st.lunchEnd||'14:00')){err.textContent=lunch.join(', ')+(lunch.length>1?' are':' is')+' lunch only (11 AM–2 PM). Pick a lunch pickup time or remove it.';err.classList.add('on');return null}}
+      var when=slot==='asap'?(slotData&&slotData.asap&&slotData.asap.at?Date.parse(slotData.asap.at):Date.now()+15*60000):Date.parse(slot);
+      var bad=restricted().filter(function(m){return !fits(m,when)})[0];
+      if(bad){err.textContent=bad.name+' is only available for pickup '+(bad.lunchOnly&&!bad.onlyDate?'11 AM\u20132 PM':whenTag(bad))+'. Pick a different time or remove it.';err.classList.add('on');return null}
       if(!name||phone.replace(/\D/g,'').length<10){err.textContent='Add your name and a 10-digit phone number.';err.classList.add('on');(name?document.getElementById('oPhone'):document.getElementById('oName')).focus();return null}
       err.classList.remove('on');
       var lines=cart.map(function(i){return i.q+'x '+i.n+(i.o?' ('+i.o+')':'')+' - '+money(i.p*i.q)});

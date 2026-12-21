@@ -128,6 +128,12 @@
         <div><label>Price ($)</label><input type="number" data-f="price" value="${esc(it.price)}" step="0.01" min="0" inputmode="decimal"></div></div>
       <div style="margin-top:10px"><label>Description</label><textarea data-f="desc" maxlength="300">${esc(it.desc)}</textarea></div>
       <div style="margin-top:10px"><label>Flavors (comma separated, leave blank if none)</label><input type="text" data-f="flavors" value="${esc((it.flavors || []).join(', '))}"></div>
+      <div class="grid3" style="margin-top:10px">
+        <div><label>Only on date (optional)</label><input type="text" data-f="onlyDate" value="${esc(it.onlyDate || '')}" placeholder="2026-12-31"></div>
+        <div><label>Pickup from (optional)</label><input type="text" data-f="onlyFrom" value="${esc(it.onlyFrom || '')}" placeholder="16:00"></div>
+        <div><label>Pickup until</label><input type="text" data-f="onlyTo" value="${esc(it.onlyTo || '')}" placeholder="20:00"></div>
+      </div>
+      <div style="margin-top:10px"><label>Photo (optional)</label><input type="text" data-f="img" value="${esc(it.img || '')}" placeholder="img/nye/crab-cakes.jpg"></div>
       <div class="flags">${FLAGS.map(([k, l, c]) => `<label class="${c || ''}"><input type="checkbox" data-f="${k}" ${it[k] ? 'checked' : ''}> ${l}</label>`).join('')}</div>
     </div>`;
   }
@@ -143,6 +149,7 @@
           <div><label>Add fries price ($)</label><input type="number" data-s="friesPrice" value="${esc(s.friesPrice)}" step="0.01" min="0"></div>
           <div><label>Lunch hours</label><div style="display:flex;gap:6px"><input type="text" data-s="lunchStart" value="${esc(s.lunchStart)}" aria-label="Lunch start"><input type="text" data-s="lunchEnd" value="${esc(s.lunchEnd)}" aria-label="Lunch end"></div><p class="muted" style="margin:4px 0 0">24-hour time, like 11:00 and 14:00</p></div>
         </div>
+        <div class="grid3" style="margin-top:10px"><div><label>Max orders per 15 minutes</label><input type="number" data-s="perSlot" value="${esc(s.perSlot ?? 3)}" step="1" min="1" max="50"></div></div>
         <div class="flags"><label><input type="checkbox" data-s="tips" ${s.tips !== false ? 'checked' : ''}> Ask for a tip at checkout</label></div>
       </div>
       ${menu.categories.map((c, ci) => `
@@ -159,6 +166,8 @@
       <div class="card help"><b>Tips</b><ul>
         <li><b>Sold out</b> hides the add button on the site and blocks checkout for that item.</li>
         <li><b>Lunch only</b> items can only be ordered for pickups during lunch hours.</li>
+        <li><b>Only on date</b> + <b>Pickup from/until</b> limit an item to one day and time window, like the New Year&rsquo;s Eve specials (2026-12-31, 16:00 to 20:00). Times are 24-hour.</li>
+        <li><b>Max orders per 15 minutes</b> caps how many paid orders can share one pickup time, on every day.</li>
         <li><b>Offer add fries</b> pops up the "Add fries?" question when someone adds that item.</li>
         <li>Nothing changes on the site until you tap <b>Save changes</b>.</li></ul></div>`;
   }
@@ -186,7 +195,7 @@
     if (b.dataset.cact === 'add') c.items.push({ name: '', price: 0, desc: '' });
     else if (b.dataset.cact === 'up') swap(cats, ci, ci - 1);
     else if (b.dataset.cact === 'down') swap(cats, ci, ci + 1);
-    else if (b.dataset.cact === 'del') { if (!confirmDel('the whole "' + c.name + '" category')) return; cats.splice(ci, 1); }
+    else if (b.dataset.cact === 'del') { if (!confirmDel('the whole "' + c.name + '" category')) return; if (c.id) { menu.settings.removed = (menu.settings.removed || []).concat(c.id); } cats.splice(ci, 1); }
     else if (b.dataset.act) {
       const ii = +b.closest('.item').dataset.i;
       if (b.dataset.act === 'up') swap(c.items, ii, ii - 1);
