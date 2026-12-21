@@ -67,6 +67,26 @@ const DEFAULT_MENU = {
    ]
   },
   {
+   "id": "desserts",
+   "name": "Desserts",
+   "note": "",
+   "items": [
+    {
+     "id": "cheesecake",
+     "name": "Cheesecake with Dark Chocolate Sauce",
+     "price": 8.99,
+     "desc": "Creamy cheesecake finished with a rich dark chocolate sauce.",
+     "img": "img/nye/cheesecake.jpg"
+    },
+    {
+     "id": "banana-pudding",
+     "name": "Olde Fashioned Banana Pudding",
+     "price": 8.99,
+     "desc": "A classic Southern dessert, made the old-fashioned way."
+    }
+   ]
+  },
+  {
    "id": "burgers",
    "name": "Burgers & Hot Dogs",
    "note": "",
@@ -419,7 +439,7 @@ async function getMenu(env) {
         // Add new built-in sections (like holiday specials) to a saved menu, unless they were deleted on purpose
         const removed = new Set(((saved.settings || {}).removed) || []);
         const have = new Set((saved.categories || []).map(c => c.id));
-        DEFAULT_MENU.categories.forEach((c, i) => { if (c.id === "nye-2026" && !have.has(c.id) && !removed.has(c.id)) saved.categories.splice(Math.min(i, saved.categories.length), 0, c); });
+        DEFAULT_MENU.categories.forEach((c, i) => { if (["nye-2026", "desserts"].includes(c.id) && !have.has(c.id) && !removed.has(c.id)) saved.categories.splice(Math.min(i, saved.categories.length), 0, c); });
         const v = validateMenu(saved); if (v.ok) return v.menu;
       }
     } catch (e) { console.error("menu read failed", e.message); }
