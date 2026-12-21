@@ -14,6 +14,7 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#7E1F2E" />
+  <link rel="preload" as="image" href="img/opt/hero.jpg" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="apple-touch-icon" href="/icons/site-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/site-192.png" />
@@ -86,7 +87,7 @@
     .hdr.scrolled{border-color:var(--line-soft);box-shadow:0 6px 24px rgba(29,23,20,.05)}
     .hdr-in{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:flex;align-items:center;gap:12px}
-    .brand img{height:44px;width:auto}
+    .brand img{height:54px;width:auto}
     .brand-name{font-family:var(--serif);font-style:italic;font-weight:700;font-size:20px;color:var(--wine);letter-spacing:-.01em;line-height:1}
     .brand-name small{display:block;font-family:var(--sans);font-style:normal;font-weight:600;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
     .nav{display:flex;align-items:center;gap:4px}
@@ -127,7 +128,7 @@
 
     /* ── Hero ── */
     .hero{position:relative;background:var(--ink);color:#fff;overflow:hidden}
-    .hero-bg{position:absolute;inset:0;background:url('large-hero/poquoson-hero.jpeg') center 30%/cover no-repeat;filter:brightness(.42) saturate(.85);transform:scale(1.06);animation:settle 14s var(--ease) forwards}
+    .hero-bg{position:absolute;inset:0;background:url('img/opt/hero.jpg') center 30%/cover no-repeat;filter:brightness(.42) saturate(.85);transform:scale(1.06);animation:settle 14s var(--ease) forwards}
     @keyframes settle{to{transform:scale(1)}}
     .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(29,23,20,.85) 0%,rgba(29,23,20,.45) 55%,rgba(126,31,46,.35) 100%)}
     .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,760px);gap:56px;align-items:center;min-height:min(640px,78vh);padding-top:56px;padding-bottom:56px}
@@ -615,7 +616,7 @@
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a href="#top" class="brand" aria-label="Strawberry Street Events home">
-      <img src="sse-logo-20266.png" alt="" />
+      <img src="img/opt/logo.png" alt="" />
       <span class="brand-name">Strawberry Street<small>Events &amp; Concessions</small></span>
     </a>
     <nav class="nav" aria-label="Main">
@@ -810,14 +811,16 @@
             <img src="img/nye/crab-cakes.jpg" alt="Crab cakes on the grill" loading="lazy" />
             <img src="img/nye/ribs-stack.jpg" alt="Baby back ribs" loading="lazy" />
             <img src="img/nye/shrimp-dinner.jpg" alt="Fried shrimp dinner" loading="lazy" />
-            <img src="sse-food-gallery/festival-food-display.jpg" alt="Festival food" loading="lazy" />
-            <img src="sse-food-gallery/fried-shrimp.jpeg" alt="Fried shrimp" loading="lazy" />
-            <img src="sse-food-gallery/oyster-po-boy.jpeg" alt="Oyster po' boy" loading="lazy" />
+            <img src="img/opt/yellow-trailer-setup.jpg" alt="Strawberry Street catering trailer" loading="lazy" />
+            <img src="img/opt/nash-setup.jpg" alt="Event food setup" loading="lazy" />
+            <img src="img/opt/food-festival-display.jpg" alt="Festival food" loading="lazy" />
+            <img src="img/opt/food-fried-shrimp.jpg" alt="Fried shrimp" loading="lazy" />
+            <img src="img/opt/food-oyster-po-boy.jpg" alt="Oyster po' boy" loading="lazy" />
           </div>
         </div>
       </article>
       <article class="svc rv d1">
-        <div class="svc-img"><img src="wild-bills-gallery/fair-setup.jpeg" alt="Wild Bill's soda setup at a fair" loading="lazy" /><span class="svc-num">02</span></div>
+        <div class="svc-img"><img src="img/services/wild-bills.jpg" alt="Wild Bill's soda setup at a fair" loading="lazy" /><span class="svc-num">02</span></div>
         <div class="svc-body">
           <h3>Wild Bill&rsquo;s Olde Fashioned Soda</h3>
           <p>The nostalgic soda experience crowds line up for. A big visual draw that keeps guests coming back all day.</p>
@@ -828,11 +831,12 @@
           </ul>
           <button class="more" data-gal>View photos &darr;</button>
           <div class="gal">
-            <img src="wild-bills-gallery/wild-bills-line.jpeg" alt="Line at Wild Bill's" loading="lazy" />
-            <img src="wild-bills-gallery/saloon-setup.JPG" alt="Saloon setup" loading="lazy" />
-            <img src="wild-bills-gallery/7-Head-Unit-stock.jpeg" alt="Wild Bill's tap unit" loading="lazy" />
-            <img src="wild-bills-gallery/military.jpeg" alt="Military event" loading="lazy" />
-            <img src="wild-bills-gallery/wild-bills-experience.jpg" alt="Wild Bill's refill mugs" loading="lazy" />
+            <img src="img/opt/wb-fair-setup.jpg" alt="Wild Bill's at a fair" loading="lazy" />
+            <img src="img/opt/wb-line.jpg" alt="Line at Wild Bill's" loading="lazy" />
+            <img src="img/opt/wb-saloon.jpg" alt="Saloon setup" loading="lazy" />
+            <img src="img/opt/wb-7-head.jpg" alt="Wild Bill's tap unit" loading="lazy" />
+            <img src="img/opt/wb-military.jpg" alt="Military event" loading="lazy" />
+            <img src="img/opt/wb-experience.jpg" alt="Wild Bill's refill mugs" loading="lazy" />
           </div>
         </div>
       </article>
@@ -851,10 +855,10 @@
       <p>Clean rigs, uniformed staff and lines that move. Here's what we bring to the field.</p>
     </div>
     <div class="strip rv">
-      <figure><img src="sse-setups/urbanna-oyster-fest-setup.jpeg" alt="Setup at Urbanna Oyster Festival" loading="lazy" /></figure>
-      <figure><img src="sse-setups/nash-setup.jpeg" alt="Nashville hot chicken setup" loading="lazy" /></figure>
-      <figure><img src="sse-setups/yellow-trailer-setup.JPG" alt="Yellow food trailer" loading="lazy" /></figure>
-      <figure><img src="sse-setups/meadow-event-setup.jpeg" alt="Event setup in a meadow" loading="lazy" /></figure>
+      <figure><img src="img/opt/urbanna-oyster-fest-setup.jpg" alt="Setup at Urbanna Oyster Festival" loading="lazy" /></figure>
+      <figure><img src="img/opt/nash-setup.jpg" alt="Nashville hot chicken setup" loading="lazy" /></figure>
+      <figure><img src="img/opt/yellow-trailer-setup.jpg" alt="Yellow food trailer" loading="lazy" /></figure>
+      <figure><img src="img/opt/meadow-event-setup.jpg" alt="Event setup in a meadow" loading="lazy" /></figure>
     </div>
   </div>
 </section>
