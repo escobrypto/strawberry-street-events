@@ -243,17 +243,22 @@
     .services .sec-head .eyebrow{color:var(--gold)}
     .services h2.title em{color:#F2B9C2}
     .services .sec-head p{color:rgba(255,255,255,.6)}
-    .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
     .svc{background:#27201C;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.06);transition:transform .35s var(--ease),border-color .3s}
     .svc:hover{transform:translateY(-6px);border-color:rgba(242,185,194,.3)}
-    .svc-img{aspect-ratio:4/3;overflow:hidden;position:relative;background:linear-gradient(135deg,#3A2A24,#2A201C)}
+    .svc-img{aspect-ratio:16/10;overflow:hidden;position:relative;background:linear-gradient(135deg,#3A2A24,#2A201C)}
     .svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
     .svc:hover .svc-img img{transform:scale(1.06)}
     .svc-img .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-size:22px;color:rgba(255,255,255,.35)}
     .svc-num{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;letter-spacing:.1em;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px}
-    .svc-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
-    .svc h3{font-family:var(--serif);font-weight:600;font-size:22px;margin-bottom:8px;letter-spacing:-.01em}
-    .svc p{font-size:14.5px;color:rgba(255,255,255,.62);margin-bottom:16px}
+    .svc-body{padding:28px 28px 30px;display:flex;flex-direction:column;flex:1}
+    .svc h3{font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.4vw,30px);margin-bottom:8px;letter-spacing:-.01em}
+    .svc p{font-size:16px;color:rgba(255,255,255,.66);margin-bottom:18px}
+    .svc-list{list-style:none;display:grid;gap:12px;margin-bottom:22px}
+    .svc-list li{display:flex;gap:12px;align-items:flex-start}
+    .svc-list svg{width:22px;height:22px;flex-shrink:0;color:#0f0b09;background:#E9C46A;border-radius:50%;padding:4px;margin-top:2px}
+    .svc-list b{display:block;font-size:15.5px;color:#fff}
+    .svc-list span{font-size:14.5px;color:rgba(255,255,255,.6)}
     .svc .more{margin-top:auto;background:none;border:none;color:#F2B9C2;font-weight:600;font-size:14px;padding:0;text-align:left;display:inline-flex;gap:6px;align-items:center}
     .svc .more[disabled]{color:rgba(255,255,255,.3);cursor:default}
     .svc .gal{display:none;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
@@ -570,7 +575,7 @@
     @media (max-width:1080px){
       .hero-in{grid-template-columns:minmax(0,1fr);gap:48px;min-height:0;padding-top:64px}
       .open-card{max-width:460px;transform:none}
-      .svc-grid{grid-template-columns:1fr 1fr}
+      .svc-grid{grid-template-columns:minmax(0,1fr)}
       .why-grid{grid-template-columns:1fr 1fr}
       .foot-grid{grid-template-columns:1fr 1fr}
     }
@@ -644,7 +649,7 @@
       <a href="#nye" class="hero-nye rv" data-nye><b>New</b> New Year&rsquo;s Eve dinner specials &middot; Pre-order now &rarr;</a>
       <span class="eyebrow rv">Event Food &amp; Beverage &middot; Virginia</span>
       <h1 class="rv d1">Big events deserve <em>big flavor.</em></h1>
-      <p class="lede rv d2">Full-service food and beverage for festivals, fairs, corporate days and private events. Ten years of feeding Virginia's biggest crowds.</p>
+      <p class="lede rv d2">Full-service food and beverage for festivals, fairs, corporate days and private events. Over 20 years of feeding Virginia's biggest crowds.</p>
       <div class="hero-ctas rv d3">
         <a href="#contact" class="btn btn-wine">Book Your Event</a>
         <a href="#menu" class="btn btn-cream" data-order>Order for Montpelier Pickup &rarr;</a>
@@ -652,7 +657,7 @@
       <div class="proof rv d3">
         <div><b>500+</b><span>Events served</span></div>
         <div><b>100K+</b><span>Guests fed</span></div>
-        <div><b>10+</b><span>Years running</span></div>
+        <div><b>20+</b><span>Years running</span></div>
       </div>
     </div>
       </div>
@@ -790,49 +795,45 @@
     </div>
     <div class="svc-grid">
       <article class="svc rv">
-        <div class="svc-img"><img src="sse-food-gallery/crab-and-burgers.jpeg" alt="Burgers and seafood from the truck" loading="lazy" /><span class="svc-num">01</span></div>
+        <div class="svc-img"><img src="img/services/event-food.jpg" alt="Seafood platter, ribs and fried shrimp from Strawberry Street" loading="lazy" /><span class="svc-num">01</span></div>
         <div class="svc-body">
           <h3>Event Food Service</h3>
-          <p>Mobile trailers built for high-volume lines. Festival menus, fast tickets, full setup and teardown.</p>
+          <p>Mobile kitchens built for high-volume lines. Fast tickets, full setup and teardown, and a menu built around your crowd.</p>
+          <ul class="svc-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Festival food</b><span>Burgers, chicken tenders, seafood, loaded fries and more</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Specialty lemonade</b><span>A must for outdoor events on hot days</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Specialty pretzels</b><span>A crowd-pleasing snack for festivals, fairs and game days</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Smoothie bar</b><span>Blended to order for summer events, wellness days and upscale gatherings</span></div></li>
+          </ul>
           <button class="more" data-gal>View photos &darr;</button>
           <div class="gal">
+            <img src="img/nye/crab-cakes.jpg" alt="Crab cakes on the grill" loading="lazy" />
+            <img src="img/nye/ribs-stack.jpg" alt="Baby back ribs" loading="lazy" />
+            <img src="img/nye/shrimp-dinner.jpg" alt="Fried shrimp dinner" loading="lazy" />
             <img src="sse-food-gallery/festival-food-display.jpg" alt="Festival food" loading="lazy" />
             <img src="sse-food-gallery/fried-shrimp.jpeg" alt="Fried shrimp" loading="lazy" />
-            <img src="sse-food-gallery/hush-puppies.jpeg" alt="Hush puppies" loading="lazy" />
             <img src="sse-food-gallery/oyster-po-boy.jpeg" alt="Oyster po' boy" loading="lazy" />
-            <img src="sse-food-gallery/crab-and-burgers.jpeg" alt="Crab and burgers" loading="lazy" />
           </div>
         </div>
       </article>
       <article class="svc rv d1">
-        <div class="svc-img"><img src="wild-bills-gallery/wild-bills-experience.jpg" alt="Wild Bill's soda setup" loading="lazy" /><span class="svc-num">02</span></div>
+        <div class="svc-img"><img src="wild-bills-gallery/fair-setup.jpeg" alt="Wild Bill's soda setup at a fair" loading="lazy" /><span class="svc-num">02</span></div>
         <div class="svc-body">
-          <h3>Wild Bill's Soda</h3>
-          <p>The nostalgic soda experience crowds line up for. Big visual draw, high engagement, easy sell.</p>
+          <h3>Wild Bill&rsquo;s Olde Fashioned Soda</h3>
+          <p>The nostalgic soda experience crowds line up for. A big visual draw that keeps guests coming back all day.</p>
+          <ul class="svc-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Craft soda on tap</b><span>Classic flavors like root beer, black cherry and orange cream</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Souvenir refill mugs</b><span>Guests buy a mug, pick a flavor and come back for refills</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Built for big events</b><span>Fairs, festivals, military events and more</span></div></li>
+          </ul>
           <button class="more" data-gal>View photos &darr;</button>
           <div class="gal">
-            <img src="wild-bills-gallery/7-Head-Unit-stock.jpeg" alt="Wild Bill's unit" loading="lazy" />
-            <img src="wild-bills-gallery/fair-setup.jpeg" alt="Fair setup" loading="lazy" />
-            <img src="wild-bills-gallery/military.jpeg" alt="Military event" loading="lazy" />
-            <img src="wild-bills-gallery/saloon-setup.JPG" alt="Saloon setup" loading="lazy" />
             <img src="wild-bills-gallery/wild-bills-line.jpeg" alt="Line at Wild Bill's" loading="lazy" />
+            <img src="wild-bills-gallery/saloon-setup.JPG" alt="Saloon setup" loading="lazy" />
+            <img src="wild-bills-gallery/7-Head-Unit-stock.jpeg" alt="Wild Bill's tap unit" loading="lazy" />
+            <img src="wild-bills-gallery/military.jpeg" alt="Military event" loading="lazy" />
+            <img src="wild-bills-gallery/wild-bills-experience.jpg" alt="Wild Bill's refill mugs" loading="lazy" />
           </div>
-        </div>
-      </article>
-      <article class="svc rv d2">
-        <div class="svc-img"><span class="ph">Fresh-squeezed</span><span class="svc-num">03</span></div>
-        <div class="svc-body">
-          <h3>Specialty Lemonade</h3>
-          <p>Squeezed fresh on-site. An outdoor-event essential that pulls a crowd on hot days.</p>
-          <button class="more" disabled>Photos coming soon</button>
-        </div>
-      </article>
-      <article class="svc rv d3">
-        <div class="svc-img"><span class="ph">Blended to order</span><span class="svc-num">04</span></div>
-        <div class="svc-body">
-          <h3>Smoothie Bar</h3>
-          <p>Premium smoothies for summer events, wellness days and upscale gatherings. Custom menus available.</p>
-          <button class="more" disabled>Photos coming soon</button>
         </div>
       </article>
     </div>
@@ -863,7 +864,7 @@
   <div class="wrap stats-grid">
     <div class="stat"><b data-count="500" data-suffix="+">500+</b><span>Events Served</span></div>
     <div class="stat"><b data-count="100" data-suffix="K+">100K+</b><span>Guests Fed</span></div>
-    <div class="stat"><b data-count="10" data-suffix="+">10+</b><span>Years Running</span></div>
+    <div class="stat"><b data-count="20" data-suffix="+">20+</b><span>Years Running</span></div>
   </div>
 </section>
 
