@@ -3,7 +3,7 @@
 const M = require("./_lib/menu");
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
-  if (req.method === "GET") { res.status(200).json({ menu: await M.getMenu(process.env), editable: !!M.store(process.env) }); return; }
+  if (req.method === "GET") { const m = await M.getMenu(process.env); if (req.query && req.query.admin) { const raw = await M.getMenuRaw(process.env); raw.settings.takenDown = M.ORDERING_TAKEN_DOWN; res.status(200).json({ menu: raw, editable: !!M.store(process.env) }); return; } res.status(200).json({ menu: m, editable: !!M.store(process.env) }); return; }
   if (req.method !== "POST") { res.status(405).json({ error: "GET or POST" }); return; }
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = {}; } }

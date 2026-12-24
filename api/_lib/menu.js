@@ -374,6 +374,10 @@ const DEFAULT_MENU = {
 };
 
 const MENU_KEY = "sse:menu";
+// MASTER SWITCH: online ordering is taken down until zoning is approved.
+// Set to false (or ask Claude) to bring ordering back. While true, the admin switch can't turn it on.
+const ORDERING_TAKEN_DOWN = true;
+const TAKEDOWN_MSG = "Online ordering is temporarily unavailable. Questions? Call (804) 299-6605.";
 function store(env) {
   const url = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
   const token = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
@@ -402,6 +406,8 @@ function validateMenu(m) {
     lunchStart: hhmm(s.lunchStart, "11:00"),
     lunchEnd: hhmm(s.lunchEnd, "14:00"),
     tips: s.tips !== false,
+    orderingOff: !!s.orderingOff,
+    pauseMsg: str(s.pauseMsg, 200) || "Online ordering is paused right now. Please call (804) 299-6605 to order.",
     perSlot: Math.round(num(s.perSlot, 1, 50) ?? 3),
     removed: (Array.isArray(s.removed) ? s.removed : []).map(x => str(x, 60)).filter(Boolean).slice(0, 50)
   };
@@ -431,6 +437,11 @@ function validateMenu(m) {
 }
 
 async function getMenu(env) {
+  const m = await getMenuRaw(env);
+  if (ORDERING_TAKEN_DOWN) { m.settings.orderingOff = true; m.settings.takenDown = true; m.settings.pauseMsg = TAKEDOWN_MSG; }
+  return m;
+}
+async function getMenuRaw(env) {
   if (store(env)) {
     try {
       const raw = await redis(env, ["GET", MENU_KEY]);
@@ -449,4 +460,4 @@ async function getMenu(env) {
 async function saveMenu(env, menu) { await redis(env, ["SET", MENU_KEY, JSON.stringify(menu)]); }
 function itemIndex(menu) { const m = {}; for (const c of menu.categories) for (const it of c.items) m[it.id] = it; return m; }
 
-module.exports = { DEFAULT_MENU, getMenu, saveMenu, validateMenu, itemIndex, store };
+module.exports = { DEFAULT_MENU, ORDERING_TAKEN_DOWN, getMenu, getMenuRaw, saveMenu, validateMenu, itemIndex, store };

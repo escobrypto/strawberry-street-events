@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Strawberry Street Events | New Year's Eve Dinner Specials &amp; Event Food, Montpelier VA</title>
-  <meta name="description" content="Full-service event food and beverage for festivals, corporate and private events across Virginia. Now open in Montpelier at 16580 Mountain Road. Burgers, chicken tenders, loaded fries, wraps, milkshakes and Wild Bill's Olde Fashioned Soda." />
-  <meta property="og:title" content="New Year's Eve Dinner Specials at Strawberry Street" />
-  <meta property="og:description" content="Seafood platters, crab cakes, fried shrimp, oysters and baby back ribs. Thursday, Dec 31 in Montpelier. Pre-order online now." />
-  <meta property="og:image" content="https://strawberrystreetevents.com/img/nye/share.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:url" content="https://strawberrystreetevents.com/#nye" />
+  <title>Strawberry Street Events | Event Food &amp; Beverage in Virginia</title>
+  <meta name="description" content="Full-service event food and beverage for festivals, fairs, corporate and private events across Virginia. Over 20 years of feeding big crowds. Book Strawberry Street Events for your next event." />
+  <meta property="og:title" content="Strawberry Street Events: Event Food &amp; Beverage" />
+  <meta property="og:description" content="Festival food, Wild Bill's Olde Fashioned Soda, lemonade and more for festivals, fairs and private events across Virginia." />
+  <meta property="og:image" content="https://strawberrystreetevents.com/img/opt/hero.jpg" />
+  <meta property="og:url" content="https://strawberrystreetevents.com/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#7E1F2E" />
@@ -26,29 +24,13 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FoodEstablishment",
+    "@type": "FoodService",
     "name": "Strawberry Street Events",
-    "alternateName": "Strawberry Street Event Concessions",
-    "servesCuisine": ["American", "Burgers", "Chicken"],
-    "telephone": "+1-804-299-6605",
-    "contactPoint": {"@type": "ContactPoint", "telephone": "+1-804-690-8569", "contactType": "event booking"},
+    "description": "Full-service event food and beverage for festivals, fairs, corporate and private events across Virginia.",
+    "telephone": "+1-804-690-8569",
     "email": "Ron@strawberrystreetevents.com",
-    "priceRange": "$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "16580 Mountain Road",
-      "addressLocality": "Montpelier",
-      "addressRegion": "VA",
-      "postalCode": "23192",
-      "addressCountry": "US"
-    },
-    "hasMenu": "#menu",
-    "acceptsReservations": false,
-    "openingHoursSpecification": [
-      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Thursday","Friday","Saturday"], "opens": "11:00", "closes": "14:00"},
-      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Thursday","Friday","Saturday"], "opens": "16:00", "closes": "19:00"}
-    ],
-    "sameAs": ["https://streetfoodfinder.com/strawberrystreet", "https://strawberrystreetcatering.com", "https://instagram.com/strawberrystreetcatering", "https://www.facebook.com/profile.php?id=100063549100021"]
+    "areaServed": "Virginia",
+    "url": "https://strawberrystreetevents.com/"
   }
   </script>
 
@@ -485,6 +467,18 @@
     .tag-date{color:#8E0E1C!important;background:#FBE2E5!important}
     @media (max-width:860px){.nye-info{grid-template-columns:minmax(0,1fr)}.nye-count{padding:14px 18px}.nye-count b{font-size:40px}}
 
+    .pause-note{display:flex;gap:10px;align-items:center;background:#FDECEC;border:1.5px solid #B4271F;color:#7a1414;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-weight:600;font-size:15px}
+    .pause-note svg{width:22px;height:22px;flex-shrink:0}
+    .ordering-off .ctl,.ordering-off .nye-add,.ordering-off .add-first,.ordering-off #sendWeb,.ordering-off #cartForm{display:none!important}
+    .ordering-off .nye-card.in .ctl,.ordering-off .nd.in .ctl{display:none!important}
+    .ordering-off [data-order],.ordering-off #cartFab,.ordering-off .order-card,.ordering-off .tx-lede,.ordering-off .pickup-only,.ordering-off .menu-cta,.ordering-off .upsell,.ordering-off [data-nye],.ordering-off #announceNye,.ordering-off .announce{display:none!important}
+    .ordering-off .hrs-holiday{display:none!important}
+    .ordering-off #drawer,.ordering-off #drBg{display:none!important}
+    .ordering-off .mbar{grid-template-columns:1fr 1fr}
+    .ordering-off .mbar a.book{background:var(--wine);color:#fff}
+    .mont-off #montpelier,.mont-off a[href="#montpelier"],.mont-off a[href="#menu"],.mont-off .mont-only{display:none!important}
+
+
     /* ── Ordering ── */
     .ctl{display:inline-flex;align-items:center;margin-left:12px;border-radius:999px;flex-shrink:0;align-self:center;transition:background .2s}
     .ctl .minus,.ctl .cnt{display:none}
@@ -621,7 +615,7 @@
     }
   </style>
 </head>
-<body>
+<body class="ordering-off mont-off">
 
 <div class="announce">
   <a href="#nye" id="announceNye"><span class="pulse" aria-hidden="true"></span><span><strong>New Year's Eve dinner specials</strong><span class="hide-sm"> &middot; Thu, Dec 31 in Montpelier</span></span><u>Pre-order now &rarr;</u></a>
@@ -692,6 +686,7 @@
       </div>
       <div class="nye-count" id="nyeCount" hidden><b id="nyeDays">10</b><span id="nyeDaysLbl">days left to pre-order</span></div>
     </div>
+    <div class="pause-note" data-pause-msg hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg><span></span></div>
     <div class="nye-grid" id="nyeGrid"></div>
     <div class="nye-desserts" id="nyeDesserts" hidden><h3>Finish with dessert</h3><div class="nd-row" id="nyeDessertRow"></div></div>
     <div class="nye-info">
@@ -732,9 +727,10 @@
       <div class="tx-body">
     <div class="pickup-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Online orders are for pickup at our Montpelier truck only</strong>, 16580 Mountain Road, Montpelier, VA. We can&rsquo;t fill online orders at festivals or other events.</span></div>
     <p class="tx-lede">Tap <strong>+</strong> to build your order and pay online for faster service at pickup.</p>
+    <div class="pause-note" data-pause-msg hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg><span></span></div>
     <div class="chips" id="menuChips" role="group" aria-label="Filter menu"></div>
     <div class="menu-grid" id="menuGrid"></div>
-    <script type="application/json" id="menuData">{"settings": {"feeRate": 0, "friesPrice": 2.99, "lunchStart": "11:00", "lunchEnd": "14:00", "tips": true, "perSlot": 3}, "categories": [{"id": "nye-2026", "name": "New Year's Eve Dinner Specials", "note": "Thursday, December 31 only. Ready for pickup 4–8 PM. Pre-order now.", "items": [{"id": "nye-seafood-platter", "name": "Deluxe Seafood Platter", "price": 25.99, "desc": "Cajun-fried flounder, one crab cake, four fried shrimp, four fried oysters, hush puppies, fries and house-made coleslaw.", "img": "img/nye/seafood-platter.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}, {"id": "nye-crab-cake-dinner", "name": "Crab Cake Dinner", "price": 21.99, "desc": "Two crab cakes served with hush puppies, fries and house-made coleslaw.", "img": "img/nye/crab-cakes.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}, {"id": "nye-shrimp-dinner", "name": "Fried Shrimp Dinner", "price": 18.99, "desc": "Six fried shrimp served with hush puppies, fries and house-made coleslaw.", "img": "img/nye/shrimp-dinner.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}, {"id": "nye-oyster-dinner", "name": "Fried Oyster Dinner", "price": 18.99, "desc": "Ten golden fried oysters served with hush puppies, fries and house-made coleslaw.", "img": "img/nye/oyster-dinner.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}, {"id": "nye-rib-dinner", "name": "Baby Back Rib Dinner", "price": 19.99, "desc": "Half rack of baby back ribs served with mac and cheese and collard greens.", "img": "img/nye/ribs-checker.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}]}, {"id": "desserts", "name": "Desserts", "note": "", "items": [{"id": "cheesecake", "name": "Cheesecake with Dark Chocolate Sauce", "price": 8.99, "desc": "Creamy cheesecake finished with a rich dark chocolate sauce.", "img": "img/nye/cheesecake.jpg"}, {"id": "banana-pudding", "name": "Olde Fashioned Banana Pudding", "price": 8.99, "desc": "A classic Southern dessert, made the old-fashioned way."}]}, {"id": "burgers", "name": "Burgers & Hot Dogs", "note": "", "items": [{"id": "classic-burger", "name": "Classic Burger", "price": 7.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion & pickles.", "star": true}, {"id": "classic-cheeseburger", "name": "Classic ¼ lb Cheeseburger", "price": 8.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion, pickles & American cheese.", "star": true}, {"id": "classic-bacon-cheeseburger", "name": "Classic Bacon Cheeseburger", "price": 9.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion, pickles, bacon & American cheese.", "star": true}, {"id": "double-bacon-cheeseburger", "name": "Double Bacon Cheeseburger", "price": 12.99, "desc": "Two ¼ lb patties with American cheese, crispy bacon, lettuce, tomato, onions & pickles on a brioche bun.", "star": true}, {"id": "bologna-burger", "name": "¼ lb Bologna Burger", "price": 7.99, "desc": "With LTOP on a brioche roll."}, {"id": "oyster-burger", "name": "Oyster Burger", "price": 12.99, "desc": "Flash-fried oysters on a brioche roll topped with slaw."}, {"id": "shrimp-burger", "name": "Shrimp Burger", "price": 12.99, "desc": "Flash-fried shrimp on a brioche roll topped with slaw."}, {"id": "jumbo-hot-dog", "name": "Jumbo Hot Dog", "price": 5.99, "desc": "¼ lb+ all-beef hot dog."}, {"id": "coney-island-hot-dog", "name": "Coney Island Hot Dog", "price": 7.99, "desc": "¼ lb+ all-beef hot dog topped with chili, cheese & diced onion."}, {"id": "foot-long-corn-dog", "name": "Foot-Long Corn Dog", "price": 8.99, "desc": ""}]}, {"id": "wraps", "name": "Wraps", "note": "", "items": [{"id": "steak-cheese-wrap", "name": "Steak & Cheese Wrap", "price": 11.99, "desc": "Sautéed steak with grilled onions, shredded cheddar, lettuce, tomato, and spicy chipotle mayo.", "fries": true}, {"id": "spicy-chicken-tender-wrap", "name": "Spicy Chicken Tender Wrap", "price": 11.99, "desc": "Chopped crispy tenders with lettuce, tomato, cheddar, and spicy chipotle mayo in a flour tortilla.", "fries": true, "hot": true}, {"id": "bang-bang-shrimp-wrap", "name": "Bang Bang Shrimp Wrap", "price": 12.99, "desc": "Flash-fried shrimp, shredded lettuce, tomato, and spicy bang bang sauce in a flour tortilla.", "fries": true}]}, {"id": "sandwiches", "name": "Sandwiches", "note": "", "items": [{"id": "nashville-hot-sandwich", "name": "Nashville Hot Chicken Tender Sandwich", "price": 12.99, "desc": "Tenders on a brioche roll with Nashville hot sauce, slaw & pickles.", "fries": true, "hot": true}, {"id": "kickin-bourbon-sandwich", "name": "Kickin' Bourbon Chicken Tender Sandwich", "price": 12.99, "desc": "Chicken tenders with slaw & pickles on a brioche roll.", "fries": true}, {"id": "crab-cake-sandwich", "name": "Crab Cake Sandwich", "price": 15.99, "desc": "Grilled Maryland crab cake on a brioche roll with lettuce, tomato, and chipotle mayo.", "fries": true}]}, {"id": "tenders", "name": "Chicken Tenders & Fries", "note": "All tenders & fries orders include three crispy fried chicken tenders, french fries, a potato roll & pickles.", "items": [{"id": "tenders-fries", "name": "Chicken Tenders & Fries", "price": 11.99, "desc": ""}, {"id": "nashville-hot-tenders", "name": "Nashville Hot Chicken Tenders & Fries", "price": 13.99, "desc": "", "hot": true}, {"id": "kickin-bourbon-tenders", "name": "Kickin' Bourbon Tenders & Fries", "price": 13.99, "desc": ""}, {"id": "buffalo-tenders", "name": "Buffalo Chicken Tenders & Fries", "price": 13.99, "desc": "", "hot": true}, {"id": "mango-habanero-tenders", "name": "Mango Habanero Chicken Tenders & Fries", "price": 13.99, "desc": "", "hot": true}]}, {"id": "family", "name": "Family Tray", "note": "", "items": [{"id": "family-tender-tray", "name": "Family Tender Tray", "price": 39.99, "desc": "12 crispy chicken tenders, a family portion of fries, four potato rolls, pickles & dipping sauces. Serves 4."}]}, {"id": "loaded-fries", "name": "Loaded Fries", "note": "", "items": [{"id": "loaded-steak-fries", "name": "Loaded Steak Fries", "price": 15.99, "desc": "Fries topped with steak, onions, and cheddar cheese sauce."}, {"id": "loaded-chicken-fries", "name": "Loaded Chicken Fries", "price": 15.99, "desc": "Fries topped with chopped chicken tenders, cheddar cheese sauce and spicy chipotle mayo."}, {"id": "buffalo-chicken-fries", "name": "Buffalo Chicken Fries", "price": 15.99, "desc": "Chopped tenders over crispy fries with buffalo sauce & ranch.", "hot": true}, {"id": "kickin-bourbon-fries", "name": "Kickin' Bourbon Fries", "price": 15.99, "desc": "Fries topped with chopped chicken tenders and our Kickin' Bourbon sauce."}]}, {"id": "sides", "name": "Sides", "note": "", "items": [{"id": "french-fries", "name": "French Fries", "price": 4.99, "desc": "A generous serving of french fries."}, {"id": "cheese-fries", "name": "Cheese Fries", "price": 7.99, "desc": ""}]}, {"id": "drinks", "name": "Drinks & Milkshakes", "note": "", "items": [{"id": "wild-bills-soda", "name": "Wild Bill's Olde Fashioned Soda", "price": 3.99, "desc": ""}, {"id": "milkshake", "name": "16 oz Hand-Spun Milkshake", "price": 6.99, "desc": "", "flavors": ["Vanilla", "Strawberry", "Chocolate", "Cookies & Cream"]}, {"id": "ice-cream-float", "name": "22 oz Ice Cream Float", "price": 8.99, "desc": "Made with vanilla ice cream and Wild Bill's Olde Fashioned Soda.", "flavors": ["Pumpkin Spice", "Apple Pie", "Root Beer", "Strawberry Cream", "Orange Cream", "Black Cherry"]}, {"id": "canned-soda", "name": "Canned Soda", "price": 2.59, "desc": "Assorted canned sodas."}, {"id": "bottled-water", "name": "Bottled Water", "price": 2.59, "desc": ""}]}]}</script>
+    <script type="application/json" id="menuData">{"settings": {"feeRate": 0, "friesPrice": 2.99, "lunchStart": "11:00", "lunchEnd": "14:00", "tips": true, "perSlot": 3, "orderingOff": true, "takenDown": true, "pauseMsg": "Online ordering is temporarily unavailable. Questions? Call (804) 299-6605."}, "categories": [{"id": "nye-2026", "name": "New Year's Eve Dinner Specials", "note": "Thursday, December 31 only. Ready for pickup 4–8 PM. Pre-order now.", "items": [{"id": "nye-seafood-platter", "name": "Deluxe Seafood Platter", "price": 25.99, "desc": "Cajun-fried flounder, one crab cake, four fried shrimp, four fried oysters, hush puppies, fries and house-made coleslaw.", "img": "img/nye/seafood-platter.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}, {"id": "nye-crab-cake-dinner", "name": "Crab Cake Dinner", "price": 21.99, "desc": "Two crab cakes served with hush puppies, fries and house-made coleslaw.", "img": "img/nye/crab-cakes.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}, {"id": "nye-shrimp-dinner", "name": "Fried Shrimp Dinner", "price": 18.99, "desc": "Six fried shrimp served with hush puppies, fries and house-made coleslaw.", "img": "img/nye/shrimp-dinner.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}, {"id": "nye-oyster-dinner", "name": "Fried Oyster Dinner", "price": 18.99, "desc": "Ten golden fried oysters served with hush puppies, fries and house-made coleslaw.", "img": "img/nye/oyster-dinner.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}, {"id": "nye-rib-dinner", "name": "Baby Back Rib Dinner", "price": 19.99, "desc": "Half rack of baby back ribs served with mac and cheese and collard greens.", "img": "img/nye/ribs-checker.jpg", "onlyDate": "2026-12-31", "onlyFrom": "16:00", "onlyTo": "20:00"}]}, {"id": "desserts", "name": "Desserts", "note": "", "items": [{"id": "cheesecake", "name": "Cheesecake with Dark Chocolate Sauce", "price": 8.99, "desc": "Creamy cheesecake finished with a rich dark chocolate sauce.", "img": "img/nye/cheesecake.jpg"}, {"id": "banana-pudding", "name": "Olde Fashioned Banana Pudding", "price": 8.99, "desc": "A classic Southern dessert, made the old-fashioned way."}]}, {"id": "burgers", "name": "Burgers & Hot Dogs", "note": "", "items": [{"id": "classic-burger", "name": "Classic Burger", "price": 7.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion & pickles.", "star": true}, {"id": "classic-cheeseburger", "name": "Classic ¼ lb Cheeseburger", "price": 8.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion, pickles & American cheese.", "star": true}, {"id": "classic-bacon-cheeseburger", "name": "Classic Bacon Cheeseburger", "price": 9.99, "desc": "¼ lb fresh burger on a brioche bun with lettuce, tomato, onion, pickles, bacon & American cheese.", "star": true}, {"id": "double-bacon-cheeseburger", "name": "Double Bacon Cheeseburger", "price": 12.99, "desc": "Two ¼ lb patties with American cheese, crispy bacon, lettuce, tomato, onions & pickles on a brioche bun.", "star": true}, {"id": "bologna-burger", "name": "¼ lb Bologna Burger", "price": 7.99, "desc": "With LTOP on a brioche roll."}, {"id": "oyster-burger", "name": "Oyster Burger", "price": 12.99, "desc": "Flash-fried oysters on a brioche roll topped with slaw."}, {"id": "shrimp-burger", "name": "Shrimp Burger", "price": 12.99, "desc": "Flash-fried shrimp on a brioche roll topped with slaw."}, {"id": "jumbo-hot-dog", "name": "Jumbo Hot Dog", "price": 5.99, "desc": "¼ lb+ all-beef hot dog."}, {"id": "coney-island-hot-dog", "name": "Coney Island Hot Dog", "price": 7.99, "desc": "¼ lb+ all-beef hot dog topped with chili, cheese & diced onion."}, {"id": "foot-long-corn-dog", "name": "Foot-Long Corn Dog", "price": 8.99, "desc": ""}]}, {"id": "wraps", "name": "Wraps", "note": "", "items": [{"id": "steak-cheese-wrap", "name": "Steak & Cheese Wrap", "price": 11.99, "desc": "Sautéed steak with grilled onions, shredded cheddar, lettuce, tomato, and spicy chipotle mayo.", "fries": true}, {"id": "spicy-chicken-tender-wrap", "name": "Spicy Chicken Tender Wrap", "price": 11.99, "desc": "Chopped crispy tenders with lettuce, tomato, cheddar, and spicy chipotle mayo in a flour tortilla.", "fries": true, "hot": true}, {"id": "bang-bang-shrimp-wrap", "name": "Bang Bang Shrimp Wrap", "price": 12.99, "desc": "Flash-fried shrimp, shredded lettuce, tomato, and spicy bang bang sauce in a flour tortilla.", "fries": true}]}, {"id": "sandwiches", "name": "Sandwiches", "note": "", "items": [{"id": "nashville-hot-sandwich", "name": "Nashville Hot Chicken Tender Sandwich", "price": 12.99, "desc": "Tenders on a brioche roll with Nashville hot sauce, slaw & pickles.", "fries": true, "hot": true}, {"id": "kickin-bourbon-sandwich", "name": "Kickin' Bourbon Chicken Tender Sandwich", "price": 12.99, "desc": "Chicken tenders with slaw & pickles on a brioche roll.", "fries": true}, {"id": "crab-cake-sandwich", "name": "Crab Cake Sandwich", "price": 15.99, "desc": "Grilled Maryland crab cake on a brioche roll with lettuce, tomato, and chipotle mayo.", "fries": true}]}, {"id": "tenders", "name": "Chicken Tenders & Fries", "note": "All tenders & fries orders include three crispy fried chicken tenders, french fries, a potato roll & pickles.", "items": [{"id": "tenders-fries", "name": "Chicken Tenders & Fries", "price": 11.99, "desc": ""}, {"id": "nashville-hot-tenders", "name": "Nashville Hot Chicken Tenders & Fries", "price": 13.99, "desc": "", "hot": true}, {"id": "kickin-bourbon-tenders", "name": "Kickin' Bourbon Tenders & Fries", "price": 13.99, "desc": ""}, {"id": "buffalo-tenders", "name": "Buffalo Chicken Tenders & Fries", "price": 13.99, "desc": "", "hot": true}, {"id": "mango-habanero-tenders", "name": "Mango Habanero Chicken Tenders & Fries", "price": 13.99, "desc": "", "hot": true}]}, {"id": "family", "name": "Family Tray", "note": "", "items": [{"id": "family-tender-tray", "name": "Family Tender Tray", "price": 39.99, "desc": "12 crispy chicken tenders, a family portion of fries, four potato rolls, pickles & dipping sauces. Serves 4."}]}, {"id": "loaded-fries", "name": "Loaded Fries", "note": "", "items": [{"id": "loaded-steak-fries", "name": "Loaded Steak Fries", "price": 15.99, "desc": "Fries topped with steak, onions, and cheddar cheese sauce."}, {"id": "loaded-chicken-fries", "name": "Loaded Chicken Fries", "price": 15.99, "desc": "Fries topped with chopped chicken tenders, cheddar cheese sauce and spicy chipotle mayo."}, {"id": "buffalo-chicken-fries", "name": "Buffalo Chicken Fries", "price": 15.99, "desc": "Chopped tenders over crispy fries with buffalo sauce & ranch.", "hot": true}, {"id": "kickin-bourbon-fries", "name": "Kickin' Bourbon Fries", "price": 15.99, "desc": "Fries topped with chopped chicken tenders and our Kickin' Bourbon sauce."}]}, {"id": "sides", "name": "Sides", "note": "", "items": [{"id": "french-fries", "name": "French Fries", "price": 4.99, "desc": "A generous serving of french fries."}, {"id": "cheese-fries", "name": "Cheese Fries", "price": 7.99, "desc": ""}]}, {"id": "drinks", "name": "Drinks & Milkshakes", "note": "", "items": [{"id": "wild-bills-soda", "name": "Wild Bill's Olde Fashioned Soda", "price": 3.99, "desc": ""}, {"id": "milkshake", "name": "16 oz Hand-Spun Milkshake", "price": 6.99, "desc": "", "flavors": ["Vanilla", "Strawberry", "Chocolate", "Cookies & Cream"]}, {"id": "ice-cream-float", "name": "22 oz Ice Cream Float", "price": 8.99, "desc": "Made with vanilla ice cream and Wild Bill's Olde Fashioned Soda.", "flavors": ["Pumpkin Spice", "Apple Pie", "Root Beer", "Strawberry Cream", "Orange Cream", "Black Cherry"]}, {"id": "canned-soda", "name": "Canned Soda", "price": 2.59, "desc": "Assorted canned sodas."}, {"id": "bottled-water", "name": "Bottled Water", "price": 2.59, "desc": ""}]}]}</script>
 
     <div class="menu-foot">
       <div class="note-card"><strong>No substitutions, please</strong>To keep orders moving in our small kitchen, we serve every item as listed. During busy times orders may take a little longer, but we do our very best to have yours ready on time.</div>
@@ -931,7 +927,7 @@
       <h2 class="title">Let's <em>talk.</em></h2>
       <p class="c-lede">Planning a 200-person lunch or a 100,000-person festival? We'll get back to you fast.</p>
       <a href="tel:8046908569" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Events &amp; booking</small><b>(804) 690-8569</b></span></a>
-      <a href="tel:8042996605" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Montpelier orders</small><b>(804) 299-6605</b></span></a>
+      <a href="tel:8042996605" class="cm mont-only"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Montpelier orders</small><b>(804) 299-6605</b></span></a>
       <a href="mailto:Ron@strawberrystreetevents.com" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>Ron@strawberrystreetevents.com</b></span></a>
       <a href="https://instagram.com/strawberrystreetcatering" target="_blank" rel="noopener" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span><small>Instagram</small><b>@strawberrystreetcatering</b></span></a>
       <a href="https://www.facebook.com/profile.php?id=100063549100021" target="_blank" rel="noopener" class="cm"><span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H6v4h2v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H15z"/></svg></span><span><small>Facebook</small><b>Strawberry Street on Facebook</b></span></a>
@@ -971,15 +967,15 @@
     <div class="foot-grid">
       <div>
         <span class="brand-name">Strawberry Street<small>Events &amp; Concessions</small></span>
-        <p style="margin-top:16px;max-width:280px">Event food and beverage across Virginia. Now serving in Montpelier.</p>
+        <p style="margin-top:16px;max-width:280px">Event food and beverage across Virginia.</p>
       </div>
       <div>
-        <h4>Visit</h4>
-        <ul><li>16580 Mountain Road</li><li>Montpelier, VA 23192</li><li><a href="tel:8042996605">Order: (804) 299-6605</a></li><li><a href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener">Hours &amp; stops</a></li></ul>
+        <h4 class="mont-only">Visit</h4>
+        <ul class="mont-only"><li>16580 Mountain Road</li><li>Montpelier, VA 23192</li><li><a href="tel:8042996605">Order: (804) 299-6605</a></li><li><a href="https://streetfoodfinder.com/strawberrystreet" target="_blank" rel="noopener">Hours &amp; stops</a></li></ul>
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="#services">Services</a></li><li><a href="#contact">Book an Event</a></li><li><a href="#menu">Montpelier Menu</a></li><li><a href="#events">Our Work</a></li><li><a href="#contact">Contact</a></li></ul>
+        <ul><li><a href="#services">Services</a></li><li><a href="#contact">Book an Event</a></li><li class="mont-only"><a href="#menu">Montpelier Menu</a></li><li><a href="#events">Our Work</a></li><li><a href="#contact">Contact</a></li></ul>
       </div>
       <div>
         <h4>Contact</h4>
@@ -1007,6 +1003,7 @@
   <div class="dr-head"><h3>Your order</h3><button class="dr-x" id="drX" aria-label="Close">&times;</button></div>
   <div class="dr-body" id="drBody">
     <div class="pickup-only sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Pickup only at our Montpelier truck</strong><br>16580 Mountain Road, Montpelier, VA</span></div>
+    <div class="pause-note" data-pause-msg hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg><span></span></div>
     <div id="cartList"></div>
     <div id="cartForm">
       <div class="dr-rows"><div><span>Subtotal</span><span id="cartSub">$0.00</span></div><div id="feeRow"><span id="feeLbl">Online ordering fee</span><span id="cartFee">$0.00</span></div><div><span>Sales tax (6%)</span><span id="cartTax">$0.00</span></div></div>
@@ -1066,7 +1063,7 @@
   // ===== Online ordering =====
   (function(){
     var TAX=0.06, ENDPOINT='https://formspree.io/f/mjgeplvk', KEY='sse-cart-v2', TZ='America/New_York';
-    var MENU=JSON.parse(document.getElementById('menuData').textContent), IDX={}, filt='all';
+    var MENU=JSON.parse(document.getElementById('menuData').textContent), IDX={}, filt='all', paused=false;
     var cart=[]; try{cart=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
     function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
     function money(n){return '$'+n.toFixed(2)}
@@ -1121,6 +1118,9 @@
         return '<div class="cat'+(filt!=='all'&&filt!==c.id?' hide':'')+'" data-c="'+esc(c.id)+'"><h3>'+esc(c.name)+'</h3>'+(c.note?'<p class="note">'+esc(c.note)+'</p>':'')+
           c.items.map(itemHTML).join('')+(hasFries?'<p class="note fries-note">Add fries to any sandwich or wrap +'+money(friesPrice())+'</p>':'')+'</div>';
       }).join('');
+      paused=!!(MENU.settings&&MENU.settings.orderingOff);
+      document.body.classList.toggle('ordering-off',paused);
+      document.querySelectorAll('[data-pause-msg]').forEach(function(el){el.hidden=!paused;el.querySelector('span').textContent=(MENU.settings&&MENU.settings.pauseMsg)||'Online ordering is paused right now. Please call (804) 299-6605 to order.'});
       renderNye();
       render();
     }
@@ -1284,6 +1284,7 @@
         pw:(document.getElementById('oPw').value||(function(){try{return sessionStorage.getItem('sse-pw')||''}catch(e){return ''}})()),
         items:cart.map(function(i){return{id:i.id,of:i.of,o:i.o,q:i.q}}),name:d.name,phone:d.phone,slot:d.slot,notes:d.notes,event:d.event})})
       .then(function(r){return r.json().catch(function(){return{}}).then(function(j){
+        if(j.paused){MENU.settings=Object.assign({},MENU.settings,{orderingOff:true,pauseMsg:j.error});renderMenu()}
         if(j.locked){document.getElementById('pwWrap').hidden=false;document.getElementById('oPw').focus();throw new Error(j.error)}
         if(j.reslot)loadSlots(true);if(j.refresh)loadMenu();
         if(!r.ok||!j.url)throw new Error(j.error||'');

@@ -102,7 +102,7 @@
     const j = await api({ pw: p, check: true });
     pw = p; editable = j.editable;
     try { (document.getElementById('keep') && !document.getElementById('keep').checked ? sessionStorage : localStorage).setItem('sse-admin', p); } catch (e) {}
-    const g = await fetch('/api/menu', { cache: 'no-store' }).then(r => r.json());
+    const g = await fetch('/api/menu?admin=1', { cache: 'no-store' }).then(r => r.json());
     menu = g.menu; saveBtn.hidden = false; outBtn.hidden = false; draw();
     if (!editable) setStatus('Storage not connected', '');
   }
@@ -142,6 +142,13 @@
     const s = menu.settings;
     app.innerHTML = `
       ${editable ? '' : '<div class="card err">Menu storage isn\'t connected yet, so changes can\'t be saved. In Vercel, add an Upstash Redis database to this project (Storage tab), then redeploy.</div>'}
+      <div class="card" style="border:2px solid ${s.orderingOff ? '#B4271F' : '#2FA84A'}">
+        ${s.takenDown ? '<p class="err" style="margin:0 0 10px">Online ordering is taken down in the website code until zoning is approved. This switch won\'t turn it back on until that code change is reversed.</p>' : ''}
+        <h2 style="font:700 20px Fraunces,serif;margin:0 0 8px">Online ordering is ${s.orderingOff || s.takenDown ? '<span style="color:#B4271F">OFF</span>' : '<span style="color:#1E6B2E">ON</span>'}</h2>
+        <div class="flags"><label><input type="checkbox" data-s="orderingOn" ${s.orderingOff ? '' : 'checked'}> Take online orders</label></div>
+        <div style="margin-top:10px"><label>Message customers see while ordering is off</label><input type="text" data-s="pauseMsg" value="${esc(s.pauseMsg || '')}" maxlength="200"></div>
+        <p class="muted" style="margin:8px 0 0">Tap Save changes after switching. It takes effect right away.</p>
+      </div>
       <div class="card">
         <h2 style="font:700 20px Fraunces,serif;margin:0 0 12px">Settings</h2>
         <div class="grid3">
@@ -174,6 +181,7 @@
 
   app.addEventListener('input', e => {
     const t = e.target;
+    if (t.dataset.s === 'orderingOn') { menu.settings.orderingOff = !t.checked; markDirty(); draw(); return; }
     if (t.dataset.s) { menu.settings[t.dataset.s] = t.type === 'checkbox' ? t.checked : t.type === 'number' ? t.value : t.value.trim(); return markDirty(); }
     const sec = t.closest('[data-c]'); if (!sec || !menu) return;
     const c = menu.categories[+sec.dataset.c];
@@ -214,7 +222,7 @@
 
   saveBtn.addEventListener('click', async () => {
     saveBtn.disabled = true; setStatus('Saving...');
-    try { const j = await api({ pw, menu }); menu = j.menu; dirty = false; draw(); setStatus('Saved. Live on the site now.', 'ok'); }
+    try { const j = await api({ pw, menu }); const td = menu.settings.takenDown; menu = j.menu; menu.settings.takenDown = td; dirty = false; draw(); setStatus('Saved. Live on the site now.', 'ok'); }
     catch (x) { setStatus(x.message); }
     saveBtn.disabled = false;
   });

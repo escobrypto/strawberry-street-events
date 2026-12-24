@@ -21,6 +21,8 @@ async function createCheckout(body, env, origin) {
     return { status: 401, json: { locked: true, error: body.pw ? "Wrong code." : "Online ordering is being tested. Enter the staff code, or call (804) 299-6605 to order." } };
 
   const menu = await M.getMenu(env), idx = M.itemIndex(menu), st = menu.settings;
+  // Ordering switch: admin page "Online ordering is on" checkbox, or ORDERING_OFF=1 in Vercel
+  if (st.orderingOff || String(env.ORDERING_OFF || "") === "1") return { status: 423, json: { paused: true, error: st.pauseMsg } };
   const items = Array.isArray(body.items) ? body.items.slice(0, 60) : [];
   const line_items = [], lunchOnly = [], dated = [];
   const parentQty = {}, friesQty = {};
